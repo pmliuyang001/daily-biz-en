@@ -1,236 +1,243 @@
 {
   "date": "2026-12-30",
-  "title": "How David Mount became employee #2 (for the second time) at 10x Science",
-  "title_zh": "大卫·芒特如何第二次成为10x Science的第二名员工",
-  "summary_zh": "本文讲述了大卫·芒特在其AI初创公司Chinchill.AI资金耗尽后，通过YC的Work at a Startup平台加入10x Science成为第二名员工的经历，以及他对该职位的看法。",
-  "source": "Y Combinator",
-  "url": "https://www.ycombinator.com/blog/how-david-mount-became-employee-2-for-the-second-time-at-10x-science/",
-  "word_count": 276,
+  "title": "The 2026 Stratechery Year in Review",
+  "title_zh": "2026年Stratechery年度回顾",
+  "summary_zh": "本文是Stratechery创始人的2026年度回顾，梳理了Stratechery的发展阶段，介绍了2026年的新动向、过往回顾链接及年度内容数据。",
+  "source": "Stratechery",
+  "url": "https://stratechery.com/2026/the-2026-stratechery-year-in-review/",
+  "word_count": 220,
   "sentences": [
     {
-      "en": "David Mount has started four companies, served as CTO, watched funding dry up, and built a passion project about nuclear energy called Atomic Ambitions.",
-      "zh": "大卫·芒特创办过四家公司，担任过首席技术官，经历过资金枯竭，还打造了一个名为《原子抱负》的核能相关兴趣项目。",
-      "words": [
-        {
-          "word": "cto",
-          "phonetic": "/ˌsiː tiː ˈoʊ/",
-          "pos": "n.",
-          "context_zh": "首席技术官",
-          "base_zh": "首席技术官",
-          "phrase": "chief technology officer (CTO) 首席技术官",
-          "usage": "企业中负责技术战略与研发的高管职位",
-          "sentence_index": 0
-        },
-        {
-          "word": "funding",
-          "phonetic": "/ˈfʌndɪŋ/",
-          "pos": "n.",
-          "context_zh": "资金",
-          "base_zh": "资金",
-          "phrase": "venture funding 风险投资",
-          "usage": "指为企业运营或发展提供的资金支持",
-          "sentence_index": 0
-        }
-      ],
+      "en": "I think of my life, and Stratechery, in terms of seasons.",
+      "zh": "我用季节来形容我的人生和Stratechery的发展历程。",
+      "words": [],
       "phrases": [
         {
-          "en": "funding dry up",
-          "zh": "资金枯竭",
+          "en": "think of",
+          "zh": "把…看作",
           "usage": ""
         },
         {
-          "en": "passion project",
-          "zh": "兴趣项目",
+          "en": "in terms of",
+          "zh": "依据，从…角度",
           "usage": ""
         }
       ]
     },
     {
-      "en": "When his previous startup, Chinchill.AI, ran out of money, he signed up on YC's Work at a Startup.",
-      "zh": "当他之前的初创公司Chinchill.AI资金耗尽时，他注册了YC的“加入初创公司工作”项目。",
+      "en": "The first few years were about making a name and starting a business; the next season was chronicling a specific period of tech — the Aggregators — and the third, defined by the establishment of Stratechery Interviews, was an acknowledgment of my changing place in the tech ecosystem.",
+      "zh": "最初几年是打响名气和创办业务；下一个阶段是记录科技领域的特定时期——聚合器时代——而第三个阶段，以Stratechery访谈栏目的创立为标志，是对我在科技生态系统中角色变化的认可。",
       "words": [
         {
-          "word": "startup",
-          "phonetic": "/ˈstʌtʌp/",
+          "word": "ecosystem",
+          "phonetic": "/ˈiːkoʊsɪstəm/",
           "pos": "n.",
-          "context_zh": "初创公司",
-          "base_zh": "初创公司",
-          "phrase": "tech startup 科技初创公司",
-          "usage": "指刚成立的新兴创业公司，通常处于发展初期",
+          "context_zh": "科技生态系统（Stratechery所处的领域环境）",
+          "base_zh": "生态系统",
+          "phrase": "tech ecosystem 科技生态系统",
+          "usage": "指相互关联的事物组成的系统集合",
+          "sentence_index": 1
+        },
+        {
+          "word": "acknowledge",
+          "phonetic": "/əkˈnɒlɪdʒ/",
+          "pos": "v.",
+          "context_zh": "认可（作者对自身角色变化的接受）",
+          "base_zh": "承认，认可",
+          "phrase": "acknowledge a change 认可变化",
+          "usage": "指正式承认或接受某件事",
+          "sentence_index": 1
+        },
+        {
+          "word": "chronicle",
+          "phonetic": "/ˈkrɒnɪkl/",
+          "pos": "v.",
+          "context_zh": "记录（科技领域的特定时期）",
+          "base_zh": "记录，编年史",
+          "phrase": "chronicle events 记录事件",
+          "usage": "指按时间顺序记录事件或发展",
+          "sentence_index": 1
+        },
+        {
+          "word": "startup",
+          "phonetic": "/ˈstɑːtʌp/",
+          "pos": "n.",
+          "context_zh": "创办的初创企业（作者最初的业务）",
+          "base_zh": "初创企业",
+          "phrase": "tech startup 科技初创企业",
+          "usage": "指新成立的、通常聚焦科技领域的公司",
           "sentence_index": 1
         }
       ],
       "phrases": [
         {
-          "en": "ran out of money",
-          "zh": "资金耗尽",
+          "en": "making a name",
+          "zh": "成名，打响名气",
           "usage": ""
         },
         {
-          "en": "signed up",
-          "zh": "注册",
+          "en": "tech ecosystem",
+          "zh": "科技生态系统",
           "usage": ""
         }
       ]
     },
     {
-      "en": "Two weeks later, a founder from 10x Science reached out — someone who had actually taken the time to experience Atomic Ambitions. That detail mattered.",
-      "zh": "两周后，10x Science的一位创始人联系了他——这位创始人确实花时间体验过《原子抱负》项目，这个细节很重要。",
+      "en": "This year marks a new season.",
+      "zh": "今年标志着一个新阶段的开启。",
       "words": [],
       "phrases": [
         {
-          "en": "reached out",
-          "zh": "联系",
-          "usage": ""
-        },
-        {
-          "en": "taken the time to",
-          "zh": "花时间做某事",
+          "en": "marks a new season",
+          "zh": "标志着新阶段",
           "usage": ""
         }
       ]
     },
     {
-      "en": "10x Science (W26) uses AI to process scientific data and unlock bio-chemical discovery, with work already proven in cellular-scale advances across medicine, biotech, and pharmacology.",
-      "zh": "10x Science（W26期）利用AI处理科学数据，解锁生化发现，其成果已在医学、生物技术和药理学领域的细胞级进展中得到验证。",
+      "en": "Tech is undergoing the most transformative change of my life, thanks to AI, and Stratechery — particularly Sharp Tech — is going big, starting with in-person video episodes .",
+      "zh": "得益于AI，科技正经历我人生中最具变革性的变化，而Stratechery——尤其是Sharp Tech板块——正扩大规模，从线下视频节目开始。",
       "words": [
         {
-          "word": "biotech",
-          "phonetic": "/ˈbaɪoʊtek/",
-          "pos": "n.",
-          "context_zh": "生物技术",
-          "base_zh": "生物技术",
-          "phrase": "biotech company 生物技术公司",
-          "usage": "结合生物学与技术的领域，用于研发医疗、农业等产品",
+          "word": "transformative",
+          "phonetic": "/trænsˈfɔːmətɪv/",
+          "pos": "adj.",
+          "context_zh": "变革性的（指科技带来的变化）",
+          "base_zh": "变革性的",
+          "phrase": "transformative change 变革性变化",
+          "usage": "用于描述带来重大、根本性改变的事物",
+          "sentence_index": 3
+        },
+        {
+          "word": "in-person",
+          "phonetic": "/ˌɪnˈpɜːrsn/",
+          "pos": "adj.",
+          "context_zh": "线下的（指面对面的视频节目）",
+          "base_zh": "线下的",
+          "phrase": "in-person event 线下活动",
+          "usage": "指面对面进行的、非线上的活动",
           "sentence_index": 3
         }
       ],
       "phrases": [
         {
-          "en": "process data",
-          "zh": "处理数据",
+          "en": "thanks to",
+          "zh": "多亏，由于",
           "usage": ""
         },
         {
-          "en": "unlock discovery",
-          "zh": "解锁发现",
+          "en": "going big",
+          "zh": "扩大规模，大力发展",
           "usage": ""
         }
       ]
     },
     {
-      "en": "A work trial that felt like a final exam The interviews clicked, and Mount was invited for a two-day, on-site work trial.",
-      "zh": "一场像期末考试的工作试用：面试很顺利，芒特受邀参加为期两天的现场工作试用。",
-      "words": [],
-      "phrases": [
-        {
-          "en": "clicked",
-          "zh": "顺利、合拍",
-          "usage": ""
-        },
-        {
-          "en": "on-site",
-          "zh": "现场的",
-          "usage": ""
-        }
-      ]
-    },
-    {
-      "en": "The problem he was given to solve was, in his words, \"more than a stretch.\" After a day of research and design, he spent the night cramming proteomics, deep AI theory, and new frameworks in a proprietary application.",
-      "zh": "他要解决的问题，用他的话说，“远超出预期”。经过一天的研究和设计，他整晚都在突击学习蛋白质组学、深度AI理论以及某专有应用中的新框架。",
+      "en": "This is enabled by an expansion of the Stratechery business model to include sponsorship from Stripe ; I am incredibly energized by this new season, and very excited about everything we have planned for 2027.",
+      "zh": "这得益于Stratechery商业模式的扩展，纳入了Stripe的赞助；我对这个新阶段充满活力，也对我们为2027年规划的一切感到非常兴奋。",
       "words": [
         {
-          "word": "ai",
-          "phonetic": "/ˌeɪ ˈaɪ/",
+          "word": "sponsorship",
+          "phonetic": "/ˈspɒnsəʃɪp/",
           "pos": "n.",
-          "context_zh": "人工智能",
-          "base_zh": "人工智能",
-          "phrase": "artificial intelligence (AI) 人工智能",
-          "usage": "模拟人类智能的计算机技术，广泛应用于各行业",
-          "sentence_index": 5
+          "context_zh": "Stripe提供的赞助（Stratechery商业模式的一部分）",
+          "base_zh": "赞助",
+          "phrase": "corporate sponsorship 企业赞助",
+          "usage": "指为活动、项目提供资金支持的行为",
+          "sentence_index": 4
         },
         {
-          "word": "proteomics",
-          "phonetic": "/ˌproʊtiˈoʊmɪks/",
+          "word": "energized",
+          "phonetic": "/ˈenədʒaɪzd/",
+          "pos": "adj.",
+          "context_zh": "充满活力的（作者对新阶段的感受）",
+          "base_zh": "充满活力的",
+          "phrase": "feel energized 感到充满活力",
+          "usage": "用于描述精力充沛、充满干劲的状态",
+          "sentence_index": 4
+        },
+        {
+          "word": "expansion",
+          "phonetic": "/ɪkˈspænʃn/",
           "pos": "n.",
-          "context_zh": "蛋白质组学",
-          "base_zh": "蛋白质组学",
-          "phrase": "quantitative proteomics 定量蛋白质组学",
-          "usage": "研究细胞内全部蛋白质的学科，属于生物科技领域",
+          "context_zh": "Stratechery商业模式的扩展（纳入赞助）",
+          "base_zh": "扩展",
+          "phrase": "business expansion 业务扩展",
+          "usage": "指规模、范围或业务的扩大",
+          "sentence_index": 4
+        }
+      ],
+      "phrases": [
+        {
+          "en": "business model",
+          "zh": "商业模式",
+          "usage": ""
+        },
+        {
+          "en": "sponsorship from",
+          "zh": "来自…的赞助",
+          "usage": ""
+        }
+      ]
+    },
+    {
+      "en": "Here are the previous 13 Years in Review: 2025 | 2024 | 2023 | 2022 | 2021 | 2020 | 2019 | 2018 | 2017 | 2016 | 2015 | 2014 | 2013 This year Stratechery published 32 free Articles , 101 subscriber Updates , and 39 Interviews .",
+      "zh": "以下是过去13年的年度回顾：2025 | 2024 | 2023 | 2022 | 2021 | 2020 | 2019 | 2018 | 2017 | 2016 | 2015 | 2014 | 2013 今年Stratechery发布了32篇免费文章、101篇订阅者更新内容和39篇访谈。",
+      "words": [
+        {
+          "word": "subscriber",
+          "phonetic": "/səbˈskraɪbər/",
+          "pos": "n.",
+          "context_zh": "Stratechery的订阅者（付费获取内容的用户）",
+          "base_zh": "订阅者",
+          "phrase": "paid subscriber 付费订阅者",
+          "usage": "指定期支付费用以获取专属内容的用户",
           "sentence_index": 5
         }
       ],
       "phrases": [
         {
-          "en": "more than a stretch",
-          "zh": "远超出预期",
-          "usage": ""
-        },
-        {
-          "en": "cram",
-          "zh": "突击学习",
+          "en": "subscriber updates",
+          "zh": "订阅者更新内容",
           "usage": ""
         }
       ]
     },
     {
-      "en": "On the second day, he explained to Codex what to build and cranked away until time was up.",
-      "zh": "第二天，他向Codex讲解要构建的内容，然后全力投入直到时间结束。",
+      "en": "Below is a summary of most of the Articles, Interviews, and a selection of my favorite Updates of the year.",
+      "zh": "以下是大部分文章、访谈以及我今年最喜欢的部分更新内容的摘要。",
       "words": [],
-      "phrases": [
-        {
-          "en": "crank away",
-          "zh": "全力投入工作",
-          "usage": ""
-        },
-        {
-          "en": "time was up",
-          "zh": "时间到",
-          "usage": ""
-        }
-      ]
+      "phrases": []
     },
     {
-      "en": "\"I felt like I was back at college going for as much partial credit as I could get, while having to face the fact that I hadn't quite measured up,\" he says. \"Or had I?",
-      "zh": "“我感觉自己回到了大学，尽可能争取部分学分，同时不得不面对自己还没完全达到要求的事实，”他说，“还是说我达到了？”",
-      "words": [],
-      "phrases": [
-        {
-          "en": "measured up",
-          "zh": "达到标准",
-          "usage": ""
-        },
-        {
-          "en": "going for",
-          "zh": "争取",
-          "usage": ""
-        }
-      ]
-    },
-    {
-      "en": "Perhaps the best measure comes from a challenge that pushes someone to the limit.\" Full stack, zero delegation Mount is employee number two — a position he has held before at another company, which earns him the self-appointed title of \"Elder Statesman.\" At a big company, he says, he would be a VP or CTO: lots of responsibility, all delegation, no hands-on action.",
-      "zh": "“或许最好的衡量标准来自将人逼到极限的挑战。”全栈工作，零授权：芒特是第二名员工——这个职位他之前在另一家公司担任过，这让他自封“资深元老”。他说，在大公司里，他会是副总裁或首席技术官：责任重大，全靠授权，没有亲自动手的机会。",
+      "en": "The Five Most-Viewed Articles The five most-viewed Articles on Stratechery according to page views: Who's Afraid of Chinese Models? — Everyone is worried about Chinese models, but the frontier labs will be fine; we need to enable open U.S. alternatives.",
+      "zh": "五大浏览量最高的文章 根据页面浏览量，Stratechery上浏览量最高的五篇文章：《谁害怕中国模型？》——所有人都担心中国模型，但前沿实验室没问题；我们需要推动美国的开放替代方案。",
       "words": [
         {
-          "word": "delegation",
-          "phonetic": "/ˌdelɪˈɡeɪʃn/",
-          "pos": "n.",
-          "context_zh": "授权",
-          "base_zh": "授权",
-          "phrase": "delegation of authority 授权",
-          "usage": "指将权力或任务分配给下属的管理行为",
-          "sentence_index": 8
+          "word": "frontier",
+          "phonetic": "/frʌnˈtɪər/",
+          "pos": "adj.",
+          "context_zh": "前沿的（指AI领域的顶尖实验室）",
+          "base_zh": "前沿的",
+          "phrase": "frontier technology 前沿技术",
+          "usage": "描述处于行业发展最前端的事物",
+          "sentence_index": 7
+        },
+        {
+          "word": "page views",
+          "phonetic": "/peɪdʒ vjuːz/",
+          "pos": "n. pl.",
+          "context_zh": "文章的页面浏览量（衡量文章热度的数据）",
+          "base_zh": "页面浏览量",
+          "phrase": "high page views 高浏览量",
+          "usage": "指网页被访问的次数，用于衡量内容热度",
+          "sentence_index": 7
         }
       ],
       "phrases": [
         {
-          "en": "pushes to the limit",
-          "zh": "逼到极限",
-          "usage": ""
-        },
-        {
-          "en": "hands-on action",
-          "zh": "亲自动手的行动",
+          "en": "frontier labs",
+          "zh": "前沿实验室",
           "usage": ""
         }
       ]
@@ -238,96 +245,146 @@
   ],
   "vocab": [
     {
-      "word": "startup",
-      "phonetic": "/ˈstʌtʌp/",
+      "word": "transformative",
+      "phonetic": "/trænsˈfɔːmətɪv/",
+      "pos": "adj.",
+      "context_zh": "变革性的（指科技带来的变化）",
+      "base_zh": "变革性的",
+      "phrase": "transformative change 变革性变化",
+      "usage": "用于描述带来重大、根本性改变的事物",
+      "sentence_index": 3
+    },
+    {
+      "word": "ecosystem",
+      "phonetic": "/ˈiːkoʊsɪstəm/",
       "pos": "n.",
-      "context_zh": "初创公司",
-      "base_zh": "初创公司",
-      "phrase": "tech startup 科技初创公司",
-      "usage": "指刚成立的新兴创业公司，通常处于发展初期",
+      "context_zh": "科技生态系统（Stratechery所处的领域环境）",
+      "base_zh": "生态系统",
+      "phrase": "tech ecosystem 科技生态系统",
+      "usage": "指相互关联的事物组成的系统集合",
       "sentence_index": 1
     },
     {
-      "word": "cto",
-      "phonetic": "/ˌsiː tiː ˈoʊ/",
+      "word": "sponsorship",
+      "phonetic": "/ˈspɒnsəʃɪp/",
       "pos": "n.",
-      "context_zh": "首席技术官",
-      "base_zh": "首席技术官",
-      "phrase": "chief technology officer (CTO) 首席技术官",
-      "usage": "企业中负责技术战略与研发的高管职位",
-      "sentence_index": 0
+      "context_zh": "Stripe提供的赞助（Stratechery商业模式的一部分）",
+      "base_zh": "赞助",
+      "phrase": "corporate sponsorship 企业赞助",
+      "usage": "指为活动、项目提供资金支持的行为",
+      "sentence_index": 4
     },
     {
-      "word": "funding",
-      "phonetic": "/ˈfʌndɪŋ/",
+      "word": "subscriber",
+      "phonetic": "/səbˈskraɪbər/",
       "pos": "n.",
-      "context_zh": "资金",
-      "base_zh": "资金",
-      "phrase": "venture funding 风险投资",
-      "usage": "指为企业运营或发展提供的资金支持",
-      "sentence_index": 0
-    },
-    {
-      "word": "ai",
-      "phonetic": "/ˌeɪ ˈaɪ/",
-      "pos": "n.",
-      "context_zh": "人工智能",
-      "base_zh": "人工智能",
-      "phrase": "artificial intelligence (AI) 人工智能",
-      "usage": "模拟人类智能的计算机技术，广泛应用于各行业",
+      "context_zh": "Stratechery的订阅者（付费获取内容的用户）",
+      "base_zh": "订阅者",
+      "phrase": "paid subscriber 付费订阅者",
+      "usage": "指定期支付费用以获取专属内容的用户",
       "sentence_index": 5
     },
     {
-      "word": "proteomics",
-      "phonetic": "/ˌproʊtiˈoʊmɪks/",
-      "pos": "n.",
-      "context_zh": "蛋白质组学",
-      "base_zh": "蛋白质组学",
-      "phrase": "quantitative proteomics 定量蛋白质组学",
-      "usage": "研究细胞内全部蛋白质的学科，属于生物科技领域",
-      "sentence_index": 5
+      "word": "frontier",
+      "phonetic": "/frʌnˈtɪər/",
+      "pos": "adj.",
+      "context_zh": "前沿的（指AI领域的顶尖实验室）",
+      "base_zh": "前沿的",
+      "phrase": "frontier technology 前沿技术",
+      "usage": "描述处于行业发展最前端的事物",
+      "sentence_index": 7
     },
     {
-      "word": "delegation",
-      "phonetic": "/ˌdelɪˈɡeɪʃn/",
-      "pos": "n.",
-      "context_zh": "授权",
-      "base_zh": "授权",
-      "phrase": "delegation of authority 授权",
-      "usage": "指将权力或任务分配给下属的管理行为",
-      "sentence_index": 8
+      "word": "energized",
+      "phonetic": "/ˈenədʒaɪzd/",
+      "pos": "adj.",
+      "context_zh": "充满活力的（作者对新阶段的感受）",
+      "base_zh": "充满活力的",
+      "phrase": "feel energized 感到充满活力",
+      "usage": "用于描述精力充沛、充满干劲的状态",
+      "sentence_index": 4
     },
     {
-      "word": "biotech",
-      "phonetic": "/ˈbaɪoʊtek/",
+      "word": "expansion",
+      "phonetic": "/ɪkˈspænʃn/",
       "pos": "n.",
-      "context_zh": "生物技术",
-      "base_zh": "生物技术",
-      "phrase": "biotech company 生物技术公司",
-      "usage": "结合生物学与技术的领域，用于研发医疗、农业等产品",
+      "context_zh": "Stratechery商业模式的扩展（纳入赞助）",
+      "base_zh": "扩展",
+      "phrase": "business expansion 业务扩展",
+      "usage": "指规模、范围或业务的扩大",
+      "sentence_index": 4
+    },
+    {
+      "word": "in-person",
+      "phonetic": "/ˌɪnˈpɜːrsn/",
+      "pos": "adj.",
+      "context_zh": "线下的（指面对面的视频节目）",
+      "base_zh": "线下的",
+      "phrase": "in-person event 线下活动",
+      "usage": "指面对面进行的、非线上的活动",
       "sentence_index": 3
+    },
+    {
+      "word": "page views",
+      "phonetic": "/peɪdʒ vjuːz/",
+      "pos": "n. pl.",
+      "context_zh": "文章的页面浏览量（衡量文章热度的数据）",
+      "base_zh": "页面浏览量",
+      "phrase": "high page views 高浏览量",
+      "usage": "指网页被访问的次数，用于衡量内容热度",
+      "sentence_index": 7
+    },
+    {
+      "word": "acknowledge",
+      "phonetic": "/əkˈnɒlɪdʒ/",
+      "pos": "v.",
+      "context_zh": "认可（作者对自身角色变化的接受）",
+      "base_zh": "承认，认可",
+      "phrase": "acknowledge a change 认可变化",
+      "usage": "指正式承认或接受某件事",
+      "sentence_index": 1
+    },
+    {
+      "word": "chronicle",
+      "phonetic": "/ˈkrɒnɪkl/",
+      "pos": "v.",
+      "context_zh": "记录（科技领域的特定时期）",
+      "base_zh": "记录，编年史",
+      "phrase": "chronicle events 记录事件",
+      "usage": "指按时间顺序记录事件或发展",
+      "sentence_index": 1
+    },
+    {
+      "word": "startup",
+      "phonetic": "/ˈstɑːtʌp/",
+      "pos": "n.",
+      "context_zh": "创办的初创企业（作者最初的业务）",
+      "base_zh": "初创企业",
+      "phrase": "tech startup 科技初创企业",
+      "usage": "指新成立的、通常聚焦科技领域的公司",
+      "sentence_index": 1
     }
   ],
   "drills": [
     {
-      "sentence_index": 1,
-      "en": "When his previous startup, Chinchill.AI, ran out of money, he signed up on YC's Work at a Startup.",
-      "zh": "当他之前的初创公司Chinchill.AI资金耗尽时，他注册了YC的“加入初创公司工作”项目。"
-    },
-    {
       "sentence_index": 0,
-      "en": "David Mount has started four companies, served as CTO, watched funding dry up, and built a passion project about nuclear energy called Atomic Ambitions.",
-      "zh": "大卫·芒特创办过四家公司，担任过首席技术官，经历过资金枯竭，还打造了一个名为《原子抱负》的核能相关兴趣项目。"
+      "en": "I think of my life, and Stratechery, in terms of seasons.",
+      "zh": "我用季节来形容我的人生和Stratechery的发展历程。"
     },
     {
-      "sentence_index": 6,
-      "en": "On the second day, he explained to Codex what to build and cranked away until time was up.",
-      "zh": "第二天，他向Codex讲解要构建的内容，然后全力投入直到时间结束。"
+      "sentence_index": 1,
+      "en": "the next season was chronicling a specific period of tech",
+      "zh": "下一个阶段是记录科技领域的特定时期。"
     },
     {
-      "sentence_index": 4,
-      "en": "A work trial that felt like a final exam The interviews clicked, and Mount was invited for a two-day, on-site work trial.",
-      "zh": "一场像期末考试的工作试用：面试很顺利，芒特受邀参加为期两天的现场工作试用。"
+      "sentence_index": 3,
+      "en": "Tech is undergoing the most transformative change of my life,",
+      "zh": "科技正经历我人生中最具变革性的变化。"
+    },
+    {
+      "sentence_index": 7,
+      "en": "Everyone is worried about Chinese models,",
+      "zh": "所有人都担心中国模型。"
     }
   ]
 }

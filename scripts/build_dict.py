@@ -9,7 +9,9 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 SRC = Path(sys.argv[1]) if len(sys.argv) > 1 else Path("/tmp/ecdict.csv")
 OUT = ROOT / "data" / "ecdict-lite.json"
+FORMS_OUT = ROOT / "data" / "ecdict-forms.json"
 LIMIT = 25000
+FORMS_LIMIT = 12000
 
 EXTRA = """
 startup founder venture funding investor pitch runway valuation equity bootstrap
@@ -40,11 +42,22 @@ def clean_translation(raw):
 def main():
     OUT.parent.mkdir(parents=True, exist_ok=True)
     rows = []
+    forms = {}
     with SRC.open(encoding="utf-8", newline="") as f:
         for r in csv.DictReader(f):
             w = (r.get("word") or "").strip().lower()
             if not VALID.match(w):
                 continue
+            ex = r.get("exchange") or ""
+            for part in ex.split("/"):
+                if ":" not in part:
+                    continue
+                tag, val = part.split(":", 1)
+                if tag in ("s", "d", "p", "i", "3", "r", "t", "1", "2"):
+                    for frm in val.split(","):
+                        frm = frm.strip().lower()
+                        if VALID.match(frm) and frm != w:
+                            forms.setdefault(frm, w)
             p = (r.get("phonetic") or "").strip()
             z = clean_translation(r.get("translation"))
             if not z:
@@ -62,16 +75,24 @@ def main():
 
     rows.sort(key=lambda x: (0 if x[2] else 1, x[0]))
     out = {}
-    for _, w, p, z in rows[:LIMIT]:
-        out[w] = {"p": "/" + p.strip("/") + "/" if p else "", "z": z}
+    for rank, w, p, z in rows[:LIMIT]:
+        out[w] = {"p": "/" + p.strip("/") + "/" if p else "", "z": z, "f": rank}
     for w in EXTRA.split():
         if w not in out:
-            for _, rw, p, z in rows:
+            for rank, rw, p, z in rows:
                 if rw == w:
-                    out[w] = {"p": "/" + p.strip("/") + "/" if p else "", "z": z}
+                    out[w] = {"p": "/" + p.strip("/") + "/" if p else "", "z": z, "f": rank}
                     break
     OUT.write_text(json.dumps(out, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
-    print(f"[dict] {len(out)} words, {OUT.stat().st_size / 1024:.0f} KB")
+    rank_by_word = {w: rank for rank, w, _, _ in rows}
+    form_out = {}
+    for frm, base in forms.items():
+        if frm in out:
+            continue
+        if base in out and rank_by_word.get(base, 9999999) <= FORMS_LIMIT:
+            form_out[frm] = base
+    FORMS_OUT.write_text(json.dumps(form_out, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
+    print(f"[dict] {len(out)} words, {OUT.stat().st_size / 1024:.0f} KB; {len(form_out)} forms, {FORMS_OUT.stat().st_size / 1024:.0f} KB")
 
 
 if __name__ == "__main__":

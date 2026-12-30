@@ -8,7 +8,7 @@
   <meta name="mobile-web-app-capable" content="yes">
   <title>每日商业英文</title>
   <link rel="manifest" href="manifest.webmanifest">
-  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="style.css?v=4">
 </head>
 <body>
   <header class="topbar">
@@ -25,7 +25,8 @@
   <nav class="tabs">
     <button class="tab active" data-tab="read">阅读</button>
     <button class="tab" data-tab="vocab">词表</button>
-    <button class="tab" data-tab="drill">组词练习</button>
+    <button class="tab" data-tab="memory">记忆</button>
+    <button class="tab" data-tab="drill">组词</button>
   </nav>
 
   <main>
@@ -45,8 +46,16 @@
     </section>
 
     <section id="tab-vocab" class="panel">
-      <div class="section-hint">本文核心词，点词卡可复制</div>
+      <div id="vocab-stats" class="vocab-stats"></div>
+      <div class="section-hint">点「记住」或「需练习」标记，会同步到记忆模块</div>
       <div id="vocab-list"></div>
+      <div class="subhead" id="extra-head" hidden>本文其余生词（按词频筛出）</div>
+      <div id="extra-list"></div>
+    </section>
+
+    <section id="tab-memory" class="panel">
+      <div id="memory-summary" class="memory-summary"></div>
+      <div id="memory-area"></div>
     </section>
 
     <section id="tab-drill" class="panel">
@@ -70,6 +79,6 @@
 
   <div class="toast" id="toast" role="status"></div>
 
-  <script src="app.js"></script>
+  <script src="app.js?v=4"></script>
 </body>
 </html>

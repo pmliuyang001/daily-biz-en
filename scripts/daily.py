@@ -212,17 +212,36 @@ JSON 结构：
       "usage": "一句简短用法说明，可为空",
       "sentence_index": 0
     }
+  ],
+  "drills": [
+    {"id": 0, "zh": "该片段的准确中文翻译"}
   ]
 }
 要求：
 - sentences 数量必须与输入完全一致，i 从 0 开始递增。
 - 每句 phrases 最多 2 条，只挑有学习价值的，没有就给空数组。
-- vocab 挑 6 到 9 个对创业/AI/商业阅读最有用的词，不要挑过于简单的词，不要重复。
+- vocab 挑 12 到 18 个对创业/AI/商业阅读有用的词，兼顾高频实用词和中等难度词，不要挑过于简单的词（如 the、make、go），不要重复。
+- drills 从输入的 drill_candidates 里选 4 条，id 必须存在于候选中，不要改写英文，只给对应中文。优先选含 vocab 中核心词、且读起来相对完整的短片段。
 - 所有中文用简体中文。
 """
 
 
-def build_article(item, ai):
+def make_drill_candidates(sentences, lo=5, hi=12):
+    """从原文整句和逗号/分号分句里取 5-12 词的连续片段，保证答案唯一且难度低。"""
+    cands = []
+    seen = set()
+    for i, en in enumerate(sentences):
+        chunks = [en] + re.split(r"(?<=[,;])\s+|\s+[—–]\s+", en)
+        for c in chunks:
+            c = c.strip(" \t")
+            wc = word_count(c)
+            if lo <= wc <= hi and c not in seen:
+                seen.add(c)
+                cands.append({"id": len(cands), "en": c, "si": i, "wc": wc})
+    return cands[:14]
+
+
+def build_article(item, ai, candidates):
     sentences_in = split_sentences(item["excerpt"])
     zh_by_i = {}
     phrases_by_i = {}
@@ -272,18 +291,30 @@ def build_article(item, ai):
             "phrases": phrases_by_i.get(i, []),
         })
 
-    # 练习：挑包含核心词最多的 4 句，词数不超过 28，避免过长
-    focus = {v["word"] for v in vocab}
-    ranked = []
-    for i, s in enumerate(sentences):
-        tokens = re.findall(r"[a-z]+", s["en"].lower())
-        hits = sum(1 for t in tokens if t in focus)
-        wc = word_count(s["en"])
-        if 6 <= wc <= 24:
-            ranked.append((hits, -wc, i))
-    ranked.sort(reverse=True)
-    drills = [{"sentence_index": i, "en": sentences[i]["en"], "zh": sentences[i]["zh"]}
-              for _, _, i in ranked[:4]]
+    # 练习：从预生成的短片段候选中取 AI 选中的 4 条，校验必须是原文连续子串
+    cid_map = {c["id"]: c for c in candidates}
+    drills = []
+    used = set()
+    for d in ai.get("drills", []):
+        try:
+            c = cid_map[int(d["id"])]
+        except (KeyError, ValueError, TypeError):
+            continue
+        if c["en"] in used or not any(c["en"] in s["en"] for s in sentences):
+            continue
+        used.add(c["en"])
+        drills.append({"sentence_index": c["si"], "en": c["en"], "zh": d.get("zh", "")})
+    if len(drills) < 4:
+        focus = {v["word"] for v in vocab}
+        rest = sorted(
+            [c for c in candidates if c["en"] not in used],
+            key=lambda c: (-sum(1 for w in re.findall(r"[a-z]+", c["en"].lower()) if w in focus), c["wc"])
+        )
+        for c in rest:
+            if len(drills) >= 4:
+                break
+            used.add(c["en"])
+            drills.append({"sentence_index": c["si"], "en": c["en"], "zh": ""})
 
     return {
         "date": dt.datetime.now(dt.timezone(dt.timedelta(hours=8))).date().isoformat(),
@@ -334,9 +365,12 @@ def main():
         print(item["excerpt"])
         return
 
-    numbered = "\n".join(f"[{i}] {s}" for i, s in enumerate(split_sentences(item["excerpt"])))
-    ai = chat_json(SYSTEM_PROMPT, f"标题：{item['title']}\n\n逐句原文：\n{numbered}")
-    article = build_article(item, ai)
+    sentences_in = split_sentences(item["excerpt"])
+    numbered = "\n".join(f"[{i}] {s}" for i, s in enumerate(sentences_in))
+    candidates = make_drill_candidates(sentences_in)
+    cand_text = "\n".join(f"候选 {c['id']}: {c['en']}" for c in candidates)
+    ai = chat_json(SYSTEM_PROMPT, f"标题：{item['title']}\n\n逐句原文：\n{numbered}\n\n练习短句候选（从中选 4 条，只输出 id 和中文）：\n{cand_text}")
+    article = build_article(item, ai, candidates)
 
     today = article["date"]
     (DATA / "article.json").write_text(json.dumps(article, ensure_ascii=False, indent=2), encoding="utf-8")

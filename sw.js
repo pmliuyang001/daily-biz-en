@@ -1,13 +1,14 @@
-const CACHE = "biz-en-v1";
+const CACHE = "biz-en-v4";
 const SHELL = [
   "./",
   "./index.html",
-  "./style.css",
-  "./app.js",
+  "./style.css?v=4",
+  "./app.js?v=4",
   "./manifest.webmanifest",
   "./icon-192.png",
   "./icon-512.png",
-  "./data/ecdict-lite.json"
+  "./data/ecdict-lite.json",
+  "./data/ecdict-forms.json"
 ];
 
 self.addEventListener("install", (e) => {

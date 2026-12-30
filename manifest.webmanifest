@@ -1,0 +1,15 @@
+{
+  "name": "每日商业英文",
+  "short_name": "商业英文",
+  "description": "每天一篇创业、AI、商业英文，中英对照、音标词义、短语用法与组词练习",
+  "start_url": "index.html",
+  "scope": ".",
+  "display": "standalone",
+  "background_color": "#f6f7f9",
+  "theme_color": "#111827",
+  "lang": "zh-CN",
+  "icons": [
+    { "src": "icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any maskable" },
+    { "src": "icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any maskable" }
+  ]
+}

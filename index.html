@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#111827">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="mobile-web-app-capable" content="yes">
+  <title>每日商业英文</title>
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <span class="brand-mark">EN</span>
+      <div>
+        <div class="brand-title">每日商业英文</div>
+        <div class="brand-sub" id="meta-line">加载中</div>
+      </div>
+    </div>
+    <button class="icon-btn" id="btn-reload" title="刷新当天内容" aria-label="刷新">↻</button>
+  </header>
+
+  <nav class="tabs">
+    <button class="tab active" data-tab="read">阅读</button>
+    <button class="tab" data-tab="vocab">词表</button>
+    <button class="tab" data-tab="drill">组词练习</button>
+  </nav>
+
+  <main>
+    <section id="tab-read" class="panel active">
+      <div class="article-head">
+        <div class="article-title" id="article-title"></div>
+        <div class="article-sub" id="article-sub"></div>
+        <div class="article-actions">
+          <button class="pill" id="btn-copy-all">复制全文</button>
+          <a class="pill" id="link-origin" target="_blank" rel="noopener">看原文 ↗</a>
+        </div>
+      </div>
+      <div id="sentences" class="sentences"></div>
+      <div class="bottom-action">
+        <button class="primary" id="btn-to-drill">学完了，去组词练习 →</button>
+      </div>
+    </section>
+
+    <section id="tab-vocab" class="panel">
+      <div class="section-hint">本文核心词，点词卡可复制</div>
+      <div id="vocab-list"></div>
+    </section>
+
+    <section id="tab-drill" class="panel">
+      <div class="section-hint">按正确顺序点选单词，组成原文句子。点已选词可撤回。</div>
+      <div id="drill-area"></div>
+    </section>
+  </main>
+
+  <div class="sheet-mask" id="sheet-mask" hidden>
+    <div class="sheet" id="sheet">
+      <div class="sheet-head">
+        <div class="sheet-word" id="sheet-word"></div>
+        <div class="sheet-actions">
+          <button class="pill" id="btn-copy-card">复制词条</button>
+          <button class="icon-btn" id="btn-close-sheet" aria-label="关闭">×</button>
+        </div>
+      </div>
+      <div id="sheet-body"></div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast" role="status"></div>
+
+  <script src="app.js"></script>
+</body>
+</html>

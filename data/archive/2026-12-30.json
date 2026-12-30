@@ -1,0 +1,333 @@
+{
+  "date": "2026-12-30",
+  "title": "How David Mount became employee #2 (for the second time) at 10x Science",
+  "title_zh": "大卫·芒特如何第二次成为10x Science的第二名员工",
+  "summary_zh": "本文讲述了大卫·芒特在其AI初创公司Chinchill.AI资金耗尽后，通过YC的Work at a Startup平台加入10x Science成为第二名员工的经历，以及他对该职位的看法。",
+  "source": "Y Combinator",
+  "url": "https://www.ycombinator.com/blog/how-david-mount-became-employee-2-for-the-second-time-at-10x-science/",
+  "word_count": 276,
+  "sentences": [
+    {
+      "en": "David Mount has started four companies, served as CTO, watched funding dry up, and built a passion project about nuclear energy called Atomic Ambitions.",
+      "zh": "大卫·芒特创办过四家公司，担任过首席技术官，经历过资金枯竭，还打造了一个名为《原子抱负》的核能相关兴趣项目。",
+      "words": [
+        {
+          "word": "cto",
+          "phonetic": "/ˌsiː tiː ˈoʊ/",
+          "pos": "n.",
+          "context_zh": "首席技术官",
+          "base_zh": "首席技术官",
+          "phrase": "chief technology officer (CTO) 首席技术官",
+          "usage": "企业中负责技术战略与研发的高管职位",
+          "sentence_index": 0
+        },
+        {
+          "word": "funding",
+          "phonetic": "/ˈfʌndɪŋ/",
+          "pos": "n.",
+          "context_zh": "资金",
+          "base_zh": "资金",
+          "phrase": "venture funding 风险投资",
+          "usage": "指为企业运营或发展提供的资金支持",
+          "sentence_index": 0
+        }
+      ],
+      "phrases": [
+        {
+          "en": "funding dry up",
+          "zh": "资金枯竭",
+          "usage": ""
+        },
+        {
+          "en": "passion project",
+          "zh": "兴趣项目",
+          "usage": ""
+        }
+      ]
+    },
+    {
+      "en": "When his previous startup, Chinchill.AI, ran out of money, he signed up on YC's Work at a Startup.",
+      "zh": "当他之前的初创公司Chinchill.AI资金耗尽时，他注册了YC的“加入初创公司工作”项目。",
+      "words": [
+        {
+          "word": "startup",
+          "phonetic": "/ˈstʌtʌp/",
+          "pos": "n.",
+          "context_zh": "初创公司",
+          "base_zh": "初创公司",
+          "phrase": "tech startup 科技初创公司",
+          "usage": "指刚成立的新兴创业公司，通常处于发展初期",
+          "sentence_index": 1
+        }
+      ],
+      "phrases": [
+        {
+          "en": "ran out of money",
+          "zh": "资金耗尽",
+          "usage": ""
+        },
+        {
+          "en": "signed up",
+          "zh": "注册",
+          "usage": ""
+        }
+      ]
+    },
+    {
+      "en": "Two weeks later, a founder from 10x Science reached out — someone who had actually taken the time to experience Atomic Ambitions. That detail mattered.",
+      "zh": "两周后，10x Science的一位创始人联系了他——这位创始人确实花时间体验过《原子抱负》项目，这个细节很重要。",
+      "words": [],
+      "phrases": [
+        {
+          "en": "reached out",
+          "zh": "联系",
+          "usage": ""
+        },
+        {
+          "en": "taken the time to",
+          "zh": "花时间做某事",
+          "usage": ""
+        }
+      ]
+    },
+    {
+      "en": "10x Science (W26) uses AI to process scientific data and unlock bio-chemical discovery, with work already proven in cellular-scale advances across medicine, biotech, and pharmacology.",
+      "zh": "10x Science（W26期）利用AI处理科学数据，解锁生化发现，其成果已在医学、生物技术和药理学领域的细胞级进展中得到验证。",
+      "words": [
+        {
+          "word": "biotech",
+          "phonetic": "/ˈbaɪoʊtek/",
+          "pos": "n.",
+          "context_zh": "生物技术",
+          "base_zh": "生物技术",
+          "phrase": "biotech company 生物技术公司",
+          "usage": "结合生物学与技术的领域，用于研发医疗、农业等产品",
+          "sentence_index": 3
+        }
+      ],
+      "phrases": [
+        {
+          "en": "process data",
+          "zh": "处理数据",
+          "usage": ""
+        },
+        {
+          "en": "unlock discovery",
+          "zh": "解锁发现",
+          "usage": ""
+        }
+      ]
+    },
+    {
+      "en": "A work trial that felt like a final exam The interviews clicked, and Mount was invited for a two-day, on-site work trial.",
+      "zh": "一场像期末考试的工作试用：面试很顺利，芒特受邀参加为期两天的现场工作试用。",
+      "words": [],
+      "phrases": [
+        {
+          "en": "clicked",
+          "zh": "顺利、合拍",
+          "usage": ""
+        },
+        {
+          "en": "on-site",
+          "zh": "现场的",
+          "usage": ""
+        }
+      ]
+    },
+    {
+      "en": "The problem he was given to solve was, in his words, \"more than a stretch.\" After a day of research and design, he spent the night cramming proteomics, deep AI theory, and new frameworks in a proprietary application.",
+      "zh": "他要解决的问题，用他的话说，“远超出预期”。经过一天的研究和设计，他整晚都在突击学习蛋白质组学、深度AI理论以及某专有应用中的新框架。",
+      "words": [
+        {
+          "word": "ai",
+          "phonetic": "/ˌeɪ ˈaɪ/",
+          "pos": "n.",
+          "context_zh": "人工智能",
+          "base_zh": "人工智能",
+          "phrase": "artificial intelligence (AI) 人工智能",
+          "usage": "模拟人类智能的计算机技术，广泛应用于各行业",
+          "sentence_index": 5
+        },
+        {
+          "word": "proteomics",
+          "phonetic": "/ˌproʊtiˈoʊmɪks/",
+          "pos": "n.",
+          "context_zh": "蛋白质组学",
+          "base_zh": "蛋白质组学",
+          "phrase": "quantitative proteomics 定量蛋白质组学",
+          "usage": "研究细胞内全部蛋白质的学科，属于生物科技领域",
+          "sentence_index": 5
+        }
+      ],
+      "phrases": [
+        {
+          "en": "more than a stretch",
+          "zh": "远超出预期",
+          "usage": ""
+        },
+        {
+          "en": "cram",
+          "zh": "突击学习",
+          "usage": ""
+        }
+      ]
+    },
+    {
+      "en": "On the second day, he explained to Codex what to build and cranked away until time was up.",
+      "zh": "第二天，他向Codex讲解要构建的内容，然后全力投入直到时间结束。",
+      "words": [],
+      "phrases": [
+        {
+          "en": "crank away",
+          "zh": "全力投入工作",
+          "usage": ""
+        },
+        {
+          "en": "time was up",
+          "zh": "时间到",
+          "usage": ""
+        }
+      ]
+    },
+    {
+      "en": "\"I felt like I was back at college going for as much partial credit as I could get, while having to face the fact that I hadn't quite measured up,\" he says. \"Or had I?",
+      "zh": "“我感觉自己回到了大学，尽可能争取部分学分，同时不得不面对自己还没完全达到要求的事实，”他说，“还是说我达到了？”",
+      "words": [],
+      "phrases": [
+        {
+          "en": "measured up",
+          "zh": "达到标准",
+          "usage": ""
+        },
+        {
+          "en": "going for",
+          "zh": "争取",
+          "usage": ""
+        }
+      ]
+    },
+    {
+      "en": "Perhaps the best measure comes from a challenge that pushes someone to the limit.\" Full stack, zero delegation Mount is employee number two — a position he has held before at another company, which earns him the self-appointed title of \"Elder Statesman.\" At a big company, he says, he would be a VP or CTO: lots of responsibility, all delegation, no hands-on action.",
+      "zh": "“或许最好的衡量标准来自将人逼到极限的挑战。”全栈工作，零授权：芒特是第二名员工——这个职位他之前在另一家公司担任过，这让他自封“资深元老”。他说，在大公司里，他会是副总裁或首席技术官：责任重大，全靠授权，没有亲自动手的机会。",
+      "words": [
+        {
+          "word": "delegation",
+          "phonetic": "/ˌdelɪˈɡeɪʃn/",
+          "pos": "n.",
+          "context_zh": "授权",
+          "base_zh": "授权",
+          "phrase": "delegation of authority 授权",
+          "usage": "指将权力或任务分配给下属的管理行为",
+          "sentence_index": 8
+        }
+      ],
+      "phrases": [
+        {
+          "en": "pushes to the limit",
+          "zh": "逼到极限",
+          "usage": ""
+        },
+        {
+          "en": "hands-on action",
+          "zh": "亲自动手的行动",
+          "usage": ""
+        }
+      ]
+    }
+  ],
+  "vocab": [
+    {
+      "word": "startup",
+      "phonetic": "/ˈstʌtʌp/",
+      "pos": "n.",
+      "context_zh": "初创公司",
+      "base_zh": "初创公司",
+      "phrase": "tech startup 科技初创公司",
+      "usage": "指刚成立的新兴创业公司，通常处于发展初期",
+      "sentence_index": 1
+    },
+    {
+      "word": "cto",
+      "phonetic": "/ˌsiː tiː ˈoʊ/",
+      "pos": "n.",
+      "context_zh": "首席技术官",
+      "base_zh": "首席技术官",
+      "phrase": "chief technology officer (CTO) 首席技术官",
+      "usage": "企业中负责技术战略与研发的高管职位",
+      "sentence_index": 0
+    },
+    {
+      "word": "funding",
+      "phonetic": "/ˈfʌndɪŋ/",
+      "pos": "n.",
+      "context_zh": "资金",
+      "base_zh": "资金",
+      "phrase": "venture funding 风险投资",
+      "usage": "指为企业运营或发展提供的资金支持",
+      "sentence_index": 0
+    },
+    {
+      "word": "ai",
+      "phonetic": "/ˌeɪ ˈaɪ/",
+      "pos": "n.",
+      "context_zh": "人工智能",
+      "base_zh": "人工智能",
+      "phrase": "artificial intelligence (AI) 人工智能",
+      "usage": "模拟人类智能的计算机技术，广泛应用于各行业",
+      "sentence_index": 5
+    },
+    {
+      "word": "proteomics",
+      "phonetic": "/ˌproʊtiˈoʊmɪks/",
+      "pos": "n.",
+      "context_zh": "蛋白质组学",
+      "base_zh": "蛋白质组学",
+      "phrase": "quantitative proteomics 定量蛋白质组学",
+      "usage": "研究细胞内全部蛋白质的学科，属于生物科技领域",
+      "sentence_index": 5
+    },
+    {
+      "word": "delegation",
+      "phonetic": "/ˌdelɪˈɡeɪʃn/",
+      "pos": "n.",
+      "context_zh": "授权",
+      "base_zh": "授权",
+      "phrase": "delegation of authority 授权",
+      "usage": "指将权力或任务分配给下属的管理行为",
+      "sentence_index": 8
+    },
+    {
+      "word": "biotech",
+      "phonetic": "/ˈbaɪoʊtek/",
+      "pos": "n.",
+      "context_zh": "生物技术",
+      "base_zh": "生物技术",
+      "phrase": "biotech company 生物技术公司",
+      "usage": "结合生物学与技术的领域，用于研发医疗、农业等产品",
+      "sentence_index": 3
+    }
+  ],
+  "drills": [
+    {
+      "sentence_index": 1,
+      "en": "When his previous startup, Chinchill.AI, ran out of money, he signed up on YC's Work at a Startup.",
+      "zh": "当他之前的初创公司Chinchill.AI资金耗尽时，他注册了YC的“加入初创公司工作”项目。"
+    },
+    {
+      "sentence_index": 0,
+      "en": "David Mount has started four companies, served as CTO, watched funding dry up, and built a passion project about nuclear energy called Atomic Ambitions.",
+      "zh": "大卫·芒特创办过四家公司，担任过首席技术官，经历过资金枯竭，还打造了一个名为《原子抱负》的核能相关兴趣项目。"
+    },
+    {
+      "sentence_index": 6,
+      "en": "On the second day, he explained to Codex what to build and cranked away until time was up.",
+      "zh": "第二天，他向Codex讲解要构建的内容，然后全力投入直到时间结束。"
+    },
+    {
+      "sentence_index": 4,
+      "en": "A work trial that felt like a final exam The interviews clicked, and Mount was invited for a two-day, on-site work trial.",
+      "zh": "一场像期末考试的工作试用：面试很顺利，芒特受邀参加为期两天的现场工作试用。"
+    }
+  ]
+}

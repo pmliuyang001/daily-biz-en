@@ -3,17 +3,19 @@ const $$ = (s) => Array.from(document.querySelectorAll(s));
 
 const MEM_KEY = "biz_en_mem_v1";
 const POOL_KEY = "biz_en_pool_v1";
-const RARE_F = 3500;
 const INTERVALS = [1, 1, 2, 4, 7, 15, 30];
 
 let article = null;
 let dict = {};
+let forms = {};
 let wordIndex = {};
 let drillState = [];
 let mem = loadJSON(MEM_KEY, {});
 let pool = loadJSON(POOL_KEY, {});
 let quiz = null;
 let showKnownGloss = false;
+let vocabFilter = "all";
+let vocabQuery = "";
 
 const TOKEN_RE = /[A-Za-z]+(?:['\u2019-][A-Za-z]+)*|\d+(?:[.,]\d+)*%?|[^\sA-Za-z\d]+/g;
 
@@ -30,6 +32,12 @@ function addDays(n) { const d = new Date(); d.setDate(d.getDate() + n); return d
 
 function tokenize(text) { return text.match(TOKEN_RE) || []; }
 function normalizeWord(w) { return w.toLowerCase().replace(/^[^a-z]+|[^a-z]+$/g, ""); }
+function canon(w) {
+  const k = normalizeWord(w);
+  if (!k) return "";
+  const base = forms[k];
+  return base && dict[base] ? base : k;
+}
 
 function toast(msg) {
   const el = $("#toast");
@@ -65,11 +73,12 @@ function esc(s) {
 function lookup(word) {
   const key = normalizeWord(word);
   if (!key) return null;
-  const ai = wordIndex[key];
-  const local = dict[key];
-  if (ai && local) return { ...local, ...ai, word: ai.word || key, hasAi: true };
-  if (ai) return { ...ai, word: ai.word || key, hasAi: true };
-  if (local) return { ...local, word: key, hasAi: false };
+  const ck = canon(key);
+  const ai = wordIndex[ck];
+  const local = dict[key] || dict[ck] || {};
+  const stored = pool[ck] || {};
+  if (ai) return { ...local, ...stored, ...ai, word: ai.word || key, hasAi: true };
+  if (local.z || stored.z) return { ...local, ...stored, word: ck, hasAi: false };
   return null;
 }
 
@@ -77,7 +86,7 @@ function buildWordIndex() {
   wordIndex = {};
   const add = (w) => {
     if (!w || !w.word) return;
-    const key = normalizeWord(w.word);
+    const key = canon(w.word);
     if (!key) return;
     wordIndex[key] = { ...wordIndex[key], ...w };
   };
@@ -87,46 +96,44 @@ function buildWordIndex() {
 
 function isRare(key) {
   const d = dict[key];
-  return !!(d && d.f >= RARE_F);
+  return !!(d && d.f >= 3500);
 }
 
-function extraWords() {
-  const core = new Set((article.vocab || []).map((v) => normalizeWord(v.word)));
+function articleWords() {
   const seen = new Set();
   const out = [];
-  const text = (article.sentences || []).map((s) => s.en).join(" ");
-  for (const t of tokenize(text)) {
-    if (/^[A-Z]/.test(t)) continue;
-    const k = normalizeWord(t);
-    if (!k || k.length < 3 || seen.has(k) || core.has(k) || !isRare(k)) continue;
-    seen.add(k);
-    const d = dict[k];
-    out.push({ word: k, p: d.p, z: d.z, f: d.f });
+  for (const s of (article.sentences || [])) {
+    for (const t of tokenize(s.en)) {
+      const raw = normalizeWord(t);
+      if (!raw || /^\d+$/.test(raw)) continue;
+      const k = canon(t);
+      if (!k || seen.has(k)) continue;
+      seen.add(k);
+      out.push(k);
+    }
   }
-  out.sort((a, b) => b.f - a.f);
-  return out.slice(0, 24);
+  return out;
 }
 
 function syncPool() {
-  (article.vocab || []).forEach((v) => {
-    const k = normalizeWord(v.word);
-    if (!k) return;
+  const order = articleWords();
+  order.forEach((k) => {
+    const ai = wordIndex[k] || {};
     const local = dict[k] || {};
-    if (!pool[k] || !pool[k].core) {
-      pool[k] = {
-        word: k,
-        p: v.phonetic || local.p || "",
-        z: v.context_zh || v.base_zh || local.z || "",
-        base: v.base_zh || local.z || "",
-        phrase: v.phrase || "",
-        core: true
-      };
-    }
-  });
-  extraWords().forEach((e) => {
-    if (!pool[e.word]) {
-      pool[e.word] = { word: e.word, p: e.p, z: e.z, base: e.z, phrase: "", core: false };
-    }
+    const z = ai.context_zh || ai.base_zh || local.z || "";
+    if (!z && !pool[k]) return;
+    const prev = pool[k] || {};
+    pool[k] = {
+      word: k,
+      p: prev.p || ai.phonetic || local.p || "",
+      z: prev.z || z,
+      base: prev.base || ai.base_zh || local.z || "",
+      phrase: prev.phrase || ai.phrase || "",
+      usage: prev.usage || ai.usage || "",
+      core: !!(prev.core || ai.word),
+      f: local.f || prev.f || 999999,
+      date: article.date || prev.date || ""
+    };
   });
   saveJSON(POOL_KEY, pool);
 }
@@ -134,30 +141,26 @@ function syncPool() {
 function getMem(w) { return mem[w] || { s: 0, box: 0, next: "", tag: "" }; }
 function setMem(w, m) { mem[w] = m; saveJSON(MEM_KEY, mem); }
 function statusOf(w) {
-  const m = getMem(w);
-  if (m.tag === "known" || m.s >= 3) return "known";
-  if (m.tag === "learn" || m.s > 0) return "learn";
-  return "new";
+  const k = canon(w);
+  const m = getMem(k);
+  return (m.tag === "known" || m.s >= 3) ? "known" : "new";
 }
 function tagLabel(st) {
-  return st === "known" ? '<span class="tag known">已记住</span>'
-    : st === "learn" ? '<span class="tag learn">需练习</span>'
-    : '<span class="tag new">未标记</span>';
+  return st === "known" ? '<span class="tag known">已记住</span>' : '<span class="tag new">未记住</span>';
 }
 function markWord(w, mode) {
-  const m = { ...getMem(w) };
+  const k = canon(w);
+  const m = { ...getMem(k) };
   if (mode === "known") {
     m.tag = "known"; m.s = Math.max(3, m.s || 0); m.box = Math.max(5, m.box || 0); m.next = addDays(30);
-  } else if (mode === "learn") {
-    m.tag = "learn"; m.s = 0; m.box = 0; m.next = todayStr();
   } else {
     m.tag = ""; m.s = 0; m.box = 0; m.next = todayStr();
   }
-  setMem(w, m);
+  setMem(k, m);
   renderArticle();
   renderVocab();
   renderMemorySummary();
-  if (quiz && quiz.word === w) renderMemory();
+  if (quiz && canon(quiz.word) === k) renderMemory();
 }
 
 function renderSentenceText(en, idx) {
@@ -170,8 +173,8 @@ function renderSentenceText(en, idx) {
       html += esc(t) + (i < toks.length - 1 && !/^[\s.,!?;:)\]"\u2019\u3002\uff0c\uff01\uff1f]/.test(toks[i + 1]) ? " " : "");
       continue;
     }
-    const known = !!wordIndex[key] || isRare(key);
-    html += `<span class="w${known ? " known" : ""}" data-s="${idx}" data-w="${esc(key)}" data-i="${i}">${esc(t)}</span>`;
+    const focus = !!wordIndex[canon(key)] || isRare(key);
+    html += `<span class="w${focus ? " focus" : ""}" data-s="${idx}" data-w="${esc(key)}" data-i="${i}">${esc(t)}</span>`;
     const next = toks[i + 1] || "";
     const noSpaceBefore = /^[.,!?;:)\]}"\u2019%]/.test(next);
     if (i < toks.length - 1 && !noSpaceBefore) html += " ";
@@ -183,16 +186,19 @@ function glossItems(s) {
   const seen = new Set();
   const items = [];
   for (const t of tokenize(s.en)) {
-    const k = normalizeWord(t);
-    if (!k || k.length < 2 || /^\d+$/.test(k) || seen.has(k)) continue;
+    const raw = normalizeWord(t);
+    if (!raw || /^\d+$/.test(raw)) continue;
+    const k = canon(t);
+    if (!k || seen.has(k)) continue;
     seen.add(k);
     if (!showKnownGloss && statusOf(k) === "known") continue;
-    const ai = wordIndex[k];
+    const ai = wordIndex[k] || {};
     const local = dict[k] || {};
-    const zh = (ai && (ai.context_zh || ai.base_zh)) || local.z || "";
+    const stored = pool[k] || {};
+    const zh = ai.context_zh || ai.base_zh || stored.z || local.z || "";
     if (!zh) continue;
-    const phonetic = (ai && ai.phonetic) || local.p || "";
-    items.push(`<span class="gloss-item${ai ? " core" : ""}"><b>${esc(k)}</b> ${phonetic ? `<em>${esc(phonetic)}</em>` : ""}${esc(zh)}</span>`);
+    const phonetic = ai.phonetic || local.p || stored.p || "";
+    items.push(`<span class="gloss-item${ai.word ? " core" : ""}"><b>${esc(raw)}</b> ${phonetic ? `<em>${esc(phonetic)}</em>` : ""}${esc(zh)}</span>`);
   }
   return items;
 }
@@ -239,49 +245,35 @@ function cardText(v, displayWord) {
 }
 
 function renderVocab() {
-  const list = article.vocab || [];
-  const extras = extraWords();
-  const known = list.filter((v) => statusOf(normalizeWord(v.word)) === "known").length;
-  const learn = list.filter((v) => statusOf(normalizeWord(v.word)) === "learn").length;
-  $("#vocab-stats").innerHTML = `核心词 <b>${list.length}</b> · 已记住 <b>${known}</b> · 需练习 <b>${learn}</b> · 本文其余生词 <b>${extras.length}</b>`;
+  const all = articleWords().map((k) => pool[k]).filter(Boolean);
+  const known = all.filter((v) => statusOf(v.word) === "known").length;
+  const unknown = all.length - known;
+  $("#vocab-stats").innerHTML = `本文单词 <b>${all.length}</b> · 未记住 <b>${unknown}</b> · 已记住 <b>${known}</b> · 累计词库 <b>${Object.keys(pool).length}</b>`;
 
-  $("#vocab-list").innerHTML = list.length ? list.map((v, i) => {
-    const k = normalizeWord(v.word);
-    const st = statusOf(k);
-    const local = dict[k] || {};
-    const phonetic = v.phonetic || local.p || "";
-    const base = v.base_zh || local.z || "";
+  const q = vocabQuery.trim().toLowerCase();
+  const shown = all.filter((v) => {
+    if (vocabFilter !== "all" && statusOf(v.word) !== vocabFilter) return false;
+    if (q && !v.word.includes(q) && !(v.z || "").toLowerCase().includes(q) && !(v.base || "").toLowerCase().includes(q)) return false;
+    return true;
+  });
+
+  $("#vocab-list").innerHTML = shown.length ? shown.map((v) => {
+    const st = statusOf(v.word);
     return `<div class="vocab-card">
       <div class="vocab-row">
-        <span class="vocab-word">${esc(v.word)}</span>
-        <span class="vocab-phonetic">${esc(phonetic)}</span>
+        <span class="vocab-word${v.core ? " core" : ""}">${esc(v.word)}</span>
+        <span class="vocab-phonetic">${esc(v.p)}</span>
       </div>
-      <div class="vocab-ctx"><span>${esc(v.pos || "")}</span> ${esc(v.context_zh || "")} ${tagLabel(st)}</div>
-      ${base ? `<div class="vocab-base">词典：${esc(base)}</div>` : ""}
-      ${v.phrase ? `<div class="vocab-phrase">${esc(v.phrase)}</div>` : ""}
+      <div class="vocab-ctx">${esc(v.z)} ${tagLabel(st)}</div>
+      ${v.base && v.base !== v.z ? `<div class="vocab-base">词典：${esc(v.base)}</div>` : ""}
+      ${v.phrase ? `<div class="vocab-phrase">${esc(v.phrase + (v.usage ? " · " + v.usage : ""))}</div>` : ""}
       <div class="vocab-actions">
-        <button class="pill small mark-known" data-w="${esc(k)}">记住</button>
-        <button class="pill small mark-learn" data-w="${esc(k)}">需练习</button>
-        <button class="pill small copy-vocab" data-i="${i}">复制</button>
+        <button class="pill small mark-known" data-w="${esc(v.word)}">记住</button>
+        <button class="pill small mark-new" data-w="${esc(v.word)}">未记住</button>
+        <button class="pill small copy-vocab" data-w="${esc(v.word)}">复制</button>
       </div>
     </div>`;
-  }).join("") : `<div class="section-hint">暂无词表</div>`;
-
-  $("#extra-head").hidden = !extras.length;
-  $("#extra-list").innerHTML = extras.map((e, i) => {
-    const st = statusOf(e.word);
-    return `<div class="vocab-card">
-      <div class="vocab-row">
-        <span class="vocab-word">${esc(e.word)}</span>
-        <span class="vocab-phonetic">${esc(e.p)}</span>
-      </div>
-      <div class="vocab-base">${esc(e.z)} ${tagLabel(st)}</div>
-      <div class="vocab-actions">
-        <button class="pill small mark-learn" data-w="${esc(e.word)}">加入练习</button>
-        <button class="pill small copy-extra" data-i="${i}">复制</button>
-      </div>
-    </div>`;
-  }).join("");
+  }).join("") : `<div class="section-hint">没有符合条件的词。</div>`;
 }
 
 function openCard(displayWord, extra) {
@@ -289,13 +281,18 @@ function openCard(displayWord, extra) {
   const local = dict[normalizeWord(displayWord)] || {};
   const merged = { ...v, ...extra, word: v.word || displayWord };
   const phonetic = merged.phonetic || local.p || "";
-  $("#sheet-word").textContent = merged.word;
+  const st = statusOf(displayWord);
+  $("#sheet-word").innerHTML = `${esc(merged.word)} ${tagLabel(st)}`;
   $("#sheet-body").innerHTML = `
     ${phonetic ? `<div class="sheet-row"><div class="sheet-label">音标</div><div class="sheet-val sheet-phonetic">${esc(phonetic)}</div></div>` : ""}
     ${merged.context_zh ? `<div class="sheet-row"><div class="sheet-label">本文意思</div><div class="sheet-val">${esc((merged.pos ? merged.pos + " " : "") + merged.context_zh)}</div></div>` : ""}
     ${(merged.base_zh || (!merged.context_zh && local.z)) ? `<div class="sheet-row"><div class="sheet-label">${merged.context_zh ? "常用义" : "释义"}</div><div class="sheet-val">${esc(merged.base_zh || local.z)}</div></div>` : ""}
     ${merged.phrase ? `<div class="sheet-row"><div class="sheet-label">常用短语 / 用法</div><div class="sheet-val sheet-phrase">${esc(merged.phrase + (merged.usage ? " · " + merged.usage : ""))}</div></div>` : ""}
     ${merged.example ? `<div class="sheet-row"><div class="sheet-label">例句</div><div class="sheet-val">${esc(merged.example)}</div></div>` : ""}
+    <div class="sheet-actions-row">
+      <button class="pill small mark-known" data-w="${esc(displayWord)}">记住</button>
+      <button class="pill small mark-new" data-w="${esc(displayWord)}">未记住</button>
+    </div>
   `;
   $("#btn-copy-card").onclick = () => copyText(cardText(merged, displayWord));
   $("#sheet-mask").hidden = false;
@@ -314,7 +311,6 @@ function shuffle(arr) {
   return a;
 }
 
-// 记忆模块：选择题 + 艾宾浩斯间隔 + 连续答对 3 次标记已记住
 function dueWords() {
   const today = todayStr();
   return Object.keys(pool).filter((w) => {
@@ -322,21 +318,20 @@ function dueWords() {
     const m = getMem(w);
     return !m.next || m.next <= today;
   }).sort((a, b) => {
-    const sa = statusOf(a) === "learn" ? 0 : 1;
-    const sb = statusOf(b) === "learn" ? 0 : 1;
-    return sa - sb || a.localeCompare(b);
+    const fa = pool[a].f || 999999;
+    const fb = pool[b].f || 999999;
+    return fb - fa || a.localeCompare(b);
   });
 }
 
 function renderMemorySummary() {
   const all = Object.keys(pool);
   const known = all.filter((w) => statusOf(w) === "known").length;
-  const learn = all.filter((w) => statusOf(w) === "learn").length;
   const due = dueWords().length;
   $("#memory-summary").innerHTML = `<div class="row">
-    <span>词池 <b>${all.length}</b></span>
+    <span>词库 <b>${all.length}</b></span>
     <span>已记住 <b>${known}</b></span>
-    <span>需练习 <b>${learn}</b></span>
+    <span>未记住 <b>${all.length - known}</b></span>
     <span>今日待复习 <b>${due}</b></span>
   </div>`;
 }
@@ -365,13 +360,13 @@ function answerQuiz(opt) {
     m.s = (m.s || 0) + 1;
     m.box = Math.min((m.box || 0) + 1, INTERVALS.length - 1);
     m.next = addDays(INTERVALS[m.box]);
-    if (m.tag === "learn") m.tag = "";
     if (m.s >= 3) m.tag = "known";
   } else {
-    m.s = 0; m.box = 0; m.next = todayStr(); m.tag = "learn";
+    m.s = 0; m.box = 0; m.next = todayStr(); m.tag = "";
   }
   setMem(quiz.word, m);
   renderMemory();
+  renderArticle();
   renderVocab();
   renderMemorySummary();
 }
@@ -388,7 +383,7 @@ function renderMemory() {
     const left = Object.keys(pool).filter((w) => statusOf(w) !== "known").length;
     const title = due ? `今日还有 ${due} 个词待复习。` : "今日复习已完成。";
     area.innerHTML = `<div class="mem-empty">
-      ${title}${!due && left ? `其余 ${left} 个词未到复习时间，也可以提前练。` : ""}${!due && !left ? "词池里的词都记住了。" : ""}
+      ${title}${!due && left ? `其余 ${left} 个词未到复习时间，也可以提前练。` : ""}${!due && !left ? "词库里的词都记住了。" : ""}
       <div class="mem-buttons"><button class="primary" id="btn-mem-all">${due ? "开始复习" : "再练一轮"}</button></div>
     </div>`;
     $("#btn-mem-all").onclick = () => newQuiz(due === 0);
@@ -543,15 +538,16 @@ async function load(force = false) {
     if (!aRes.ok) throw new Error("article.json " + aRes.status);
     article = await aRes.json();
     if (dRes.ok) dict = await dRes.json();
-    if (fRes.ok) {
-      const fmap = await fRes.json();
-      Object.keys(fmap).forEach((frm) => {
-        if (!dict[frm] && dict[fmap[frm]]) dict[frm] = dict[fmap[frm]];
-      });
-    }
+    if (fRes.ok) forms = await fRes.json();
+    Object.keys(forms).forEach((frm) => {
+      if (!dict[frm] && dict[forms[frm]]) dict[frm] = dict[forms[frm]];
+    });
     (article.glossary || []).forEach((g) => {
       const k = normalizeWord(g.word);
       if (k && !dict[k]) dict[k] = { p: g.phonetic || "", z: g.zh, f: 999999 };
+    });
+    Object.keys(pool).forEach((k) => {
+      if (!dict[k] && pool[k].z) dict[k] = { p: pool[k].p || "", z: pool[k].z, f: 999999 };
     });
     buildWordIndex();
     syncPool();
@@ -583,11 +579,29 @@ $("#btn-to-drill").onclick = () => document.querySelector('.tab[data-tab="drill"
 $("#btn-close-sheet").onclick = closeCard;
 $("#sheet-mask").onclick = (e) => { if (e.target.id === "sheet-mask") closeCard(); };
 
+$$(".filter-btn").forEach((btn) => btn.addEventListener("click", () => {
+  $$(".filter-btn").forEach((b) => b.classList.remove("active"));
+  btn.classList.add("active");
+  vocabFilter = btn.dataset.filter;
+  renderVocab();
+}));
+$("#vocab-search").addEventListener("input", (e) => {
+  vocabQuery = e.target.value;
+  renderVocab();
+});
+
 $("#btn-copy-all").onclick = () => {
   const lines = [article.title || "", article.url || ""];
   (article.sentences || []).forEach((s) => lines.push("", s.en, s.zh));
   copyText(lines.join("\n"));
 };
+
+$("#sheet-body").addEventListener("click", (e) => {
+  const b = e.target.closest("button");
+  if (!b) return;
+  if (b.classList.contains("mark-known")) return markWord(b.dataset.w, "known");
+  if (b.classList.contains("mark-new")) return markWord(b.dataset.w, "new");
+});
 
 $("#sentences").addEventListener("click", (e) => {
   const copyEn = e.target.closest(".copy-en");
@@ -597,7 +611,7 @@ $("#sentences").addEventListener("click", (e) => {
   const w = e.target.closest(".w");
   if (w) {
     const s = article.sentences[+w.dataset.s];
-    const ai = (s.words || []).find((x) => normalizeWord(x.word) === w.dataset.w);
+    const ai = (s.words || []).find((x) => canon(x.word) === canon(w.dataset.w));
     openCard(ai ? ai.word : w.dataset.w, ai || {});
   }
 });
@@ -605,21 +619,13 @@ $("#sentences").addEventListener("click", (e) => {
 $("#vocab-list").addEventListener("click", (e) => {
   const b = e.target.closest("button");
   if (!b) return;
-  if (b.classList.contains("copy-vocab")) {
-    const v = article.vocab[+b.dataset.i];
-    return copyText(cardText(v, v.word));
-  }
   if (b.classList.contains("mark-known")) return markWord(b.dataset.w, "known");
-  if (b.classList.contains("mark-learn")) return markWord(b.dataset.w, "learn");
-});
-
-$("#extra-list").addEventListener("click", (e) => {
-  const b = e.target.closest("button");
-  if (!b) return;
-  const ew = extraWords()[+b.dataset.i];
-  if (!ew) return;
-  if (b.classList.contains("copy-extra")) return copyText(`${ew.word} ${ew.p || ""}\n${ew.z || ""}`);
-  if (b.classList.contains("mark-learn")) return markWord(ew.word, "learn");
+  if (b.classList.contains("mark-new")) return markWord(b.dataset.w, "new");
+  if (b.classList.contains("copy-vocab")) {
+    const v = pool[canon(b.dataset.w)];
+    if (!v) return;
+    return copyText(`${v.word} ${v.p || ""}\n${v.z || ""}${v.phrase ? "\n" + v.phrase : ""}`);
+  }
 });
 
 $("#memory-area").addEventListener("click", (e) => {

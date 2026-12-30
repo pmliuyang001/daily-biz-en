@@ -8,7 +8,7 @@
   <meta name="mobile-web-app-capable" content="yes">
   <title>每日商业英文</title>
   <link rel="manifest" href="manifest.webmanifest">
-  <link rel="stylesheet" href="style.css?v=5">
+  <link rel="stylesheet" href="style.css?v=6">
 </head>
 <body>
   <header class="topbar">
@@ -48,10 +48,16 @@
 
     <section id="tab-vocab" class="panel">
       <div id="vocab-stats" class="vocab-stats"></div>
-      <div class="section-hint">点「记住」或「需练习」标记，会同步到记忆模块</div>
+      <div class="vocab-tools">
+        <div class="filter-row">
+          <button class="pill small filter-btn active" data-filter="all">全部</button>
+          <button class="pill small filter-btn" data-filter="new">未记住</button>
+          <button class="pill small filter-btn" data-filter="known">已记住</button>
+        </div>
+        <input id="vocab-search" class="vocab-search" type="search" placeholder="搜单词或中文意思" autocomplete="off">
+      </div>
+      <div class="section-hint">文章里每个词都在这。点「记住」或「未记住」，段落下方和记忆页同步</div>
       <div id="vocab-list"></div>
-      <div class="subhead" id="extra-head" hidden>本文其余生词（按词频筛出）</div>
-      <div id="extra-list"></div>
     </section>
 
     <section id="tab-memory" class="panel">
@@ -80,6 +86,6 @@
 
   <div class="toast" id="toast" role="status"></div>
 
-  <script src="app.js?v=5"></script>
+  <script src="app.js?v=6"></script>
 </body>
 </html>

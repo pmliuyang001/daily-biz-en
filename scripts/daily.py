@@ -226,6 +226,31 @@ JSON 结构：
 """
 
 
+GLOSSARY_PROMPT = """你是英汉词典编辑。给输入的每个英文词补一条简短词条，只输出一个合法 JSON 对象，不要解释文字：
+{"items":[{"word":"原词","phonetic":"/IPA/","zh":"简短中文释义"}]}
+要求：
+- 每个输入词都要有一条，word 必须与输入完全一致。
+- 释义不超过 25 个汉字，多个义项用分号隔开；专有名词给中文背景说明即可。
+- 音标不确定就给空字符串。
+"""
+
+
+def find_missing_words(text, vocab):
+    d = json.loads((DATA / "ecdict-lite.json").read_text(encoding="utf-8"))
+    f = json.loads((DATA / "ecdict-forms.json").read_text(encoding="utf-8"))
+    known = {v["word"].strip().lower() for v in vocab}
+    out, seen = [], set()
+    for t in re.findall(r"[A-Za-z]+(?:['-][A-Za-z]+)*", text):
+        w = t.lower().strip("'-")
+        if not w or len(w) < 2 or w in seen or w in d or w in f or w in known:
+            continue
+        if w in ("s", "u", "t", "m", "re", "ve", "ll", "d"):
+            continue
+        seen.add(w)
+        out.append(w)
+    return out
+
+
 def make_drill_candidates(sentences, lo=5, hi=12):
     """从原文整句和逗号/分号分句里取 5-12 词的连续片段，保证答案唯一且难度低。"""
     cands = []
@@ -371,6 +396,13 @@ def main():
     cand_text = "\n".join(f"候选 {c['id']}: {c['en']}" for c in candidates)
     ai = chat_json(SYSTEM_PROMPT, f"标题：{item['title']}\n\n逐句原文：\n{numbered}\n\n练习短句候选（从中选 4 条，只输出 id 和中文）：\n{cand_text}")
     article = build_article(item, ai, candidates)
+    missing = find_missing_words(item["excerpt"], article["vocab"])
+    if missing:
+        print(f"[glossary] fill {len(missing)} words", file=sys.stderr)
+        extra = chat_json(GLOSSARY_PROMPT, "\n".join(missing)).get("items", [])
+        article["glossary"] = [g for g in extra if g.get("word") and g.get("zh")]
+    else:
+        article["glossary"] = []
 
     today = article["date"]
     (DATA / "article.json").write_text(json.dumps(article, ensure_ascii=False, indent=2), encoding="utf-8")

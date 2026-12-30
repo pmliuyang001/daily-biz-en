@@ -13,6 +13,7 @@ let drillState = [];
 let mem = loadJSON(MEM_KEY, {});
 let pool = loadJSON(POOL_KEY, {});
 let quiz = null;
+let showKnownGloss = false;
 
 const TOKEN_RE = /[A-Za-z]+(?:['\u2019-][A-Za-z]+)*|\d+(?:[.,]\d+)*%?|[^\sA-Za-z\d]+/g;
 
@@ -153,6 +154,7 @@ function markWord(w, mode) {
     m.tag = ""; m.s = 0; m.box = 0; m.next = todayStr();
   }
   setMem(w, m);
+  renderArticle();
   renderVocab();
   renderMemorySummary();
   if (quiz && quiz.word === w) renderMemory();
@@ -177,6 +179,24 @@ function renderSentenceText(en, idx) {
   return html;
 }
 
+function glossItems(s) {
+  const seen = new Set();
+  const items = [];
+  for (const t of tokenize(s.en)) {
+    const k = normalizeWord(t);
+    if (!k || k.length < 2 || /^\d+$/.test(k) || seen.has(k)) continue;
+    seen.add(k);
+    if (!showKnownGloss && statusOf(k) === "known") continue;
+    const ai = wordIndex[k];
+    const local = dict[k] || {};
+    const zh = (ai && (ai.context_zh || ai.base_zh)) || local.z || "";
+    if (!zh) continue;
+    const phonetic = (ai && ai.phonetic) || local.p || "";
+    items.push(`<span class="gloss-item${ai ? " core" : ""}"><b>${esc(k)}</b> ${phonetic ? `<em>${esc(phonetic)}</em>` : ""}${esc(zh)}</span>`);
+  }
+  return items;
+}
+
 function renderArticle() {
   $("#article-title").textContent = article.title || "无标题";
   $("#article-sub").textContent = [article.source, article.date, article.word_count ? `${article.word_count} 词` : ""].filter(Boolean).join(" · ");
@@ -190,6 +210,7 @@ function renderArticle() {
     const phrases = (s.phrases || []).map((p) =>
       `<div class="phrase-line"><b>${esc(p.en)}</b> ${esc(p.zh || "")}${p.usage ? " · " + esc(p.usage) : ""}</div>`
     ).join("");
+    const gloss = glossItems(s);
     return `<article class="sentence">
       <div class="sentence-top">
         <span class="sentence-idx">${String(i + 1).padStart(2, "0")}</span>
@@ -200,6 +221,7 @@ function renderArticle() {
       </div>
       <div class="sentence-en">${renderSentenceText(s.en, i)}</div>
       <div class="sentence-zh">${esc(s.zh)}</div>
+      ${gloss.length ? `<div class="gloss"><div class="gloss-head">本句词汇</div><div class="gloss-items">${gloss.join("")}</div></div>` : ""}
       ${phrases ? `<div class="sentence-phrases">${phrases}</div>` : ""}
     </article>`;
   }).join("");
@@ -270,8 +292,8 @@ function openCard(displayWord, extra) {
   $("#sheet-word").textContent = merged.word;
   $("#sheet-body").innerHTML = `
     ${phonetic ? `<div class="sheet-row"><div class="sheet-label">音标</div><div class="sheet-val sheet-phonetic">${esc(phonetic)}</div></div>` : ""}
-    <div class="sheet-row"><div class="sheet-label">本文意思</div><div class="sheet-val">${esc((merged.pos ? merged.pos + " " : "") + (merged.context_zh || "词库未收录，看上下文理解"))}</div></div>
-    ${(merged.base_zh || local.z) ? `<div class="sheet-row"><div class="sheet-label">常用义</div><div class="sheet-val">${esc(merged.base_zh || local.z)}</div></div>` : ""}
+    ${merged.context_zh ? `<div class="sheet-row"><div class="sheet-label">本文意思</div><div class="sheet-val">${esc((merged.pos ? merged.pos + " " : "") + merged.context_zh)}</div></div>` : ""}
+    ${(merged.base_zh || (!merged.context_zh && local.z)) ? `<div class="sheet-row"><div class="sheet-label">${merged.context_zh ? "常用义" : "释义"}</div><div class="sheet-val">${esc(merged.base_zh || local.z)}</div></div>` : ""}
     ${merged.phrase ? `<div class="sheet-row"><div class="sheet-label">常用短语 / 用法</div><div class="sheet-val sheet-phrase">${esc(merged.phrase + (merged.usage ? " · " + merged.usage : ""))}</div></div>` : ""}
     ${merged.example ? `<div class="sheet-row"><div class="sheet-label">例句</div><div class="sheet-val">${esc(merged.example)}</div></div>` : ""}
   `;
@@ -527,6 +549,10 @@ async function load(force = false) {
         if (!dict[frm] && dict[fmap[frm]]) dict[frm] = dict[fmap[frm]];
       });
     }
+    (article.glossary || []).forEach((g) => {
+      const k = normalizeWord(g.word);
+      if (k && !dict[k]) dict[k] = { p: g.phonetic || "", z: g.zh, f: 999999 };
+    });
     buildWordIndex();
     syncPool();
     renderArticle();
@@ -548,6 +574,11 @@ $$(".tab").forEach((btn) => btn.addEventListener("click", () => {
 }));
 
 $("#btn-reload").onclick = () => load(true);
+$("#btn-toggle-known").onclick = () => {
+  showKnownGloss = !showKnownGloss;
+  $("#btn-toggle-known").textContent = showKnownGloss ? "隐藏已记住的词" : "显示已记住的词";
+  renderArticle();
+};
 $("#btn-to-drill").onclick = () => document.querySelector('.tab[data-tab="drill"]').click();
 $("#btn-close-sheet").onclick = closeCard;
 $("#sheet-mask").onclick = (e) => { if (e.target.id === "sheet-mask") closeCard(); };

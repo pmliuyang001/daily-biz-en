@@ -10,8 +10,8 @@ ROOT = Path(__file__).resolve().parent.parent
 SRC = Path(sys.argv[1]) if len(sys.argv) > 1 else Path("/tmp/ecdict.csv")
 OUT = ROOT / "data" / "ecdict-lite.json"
 FORMS_OUT = ROOT / "data" / "ecdict-forms.json"
-LIMIT = 25000
-FORMS_LIMIT = 12000
+LIMIT = 40000
+FORMS_LIMIT = 20000
 
 EXTRA = """
 startup founder venture funding investor pitch runway valuation equity bootstrap
@@ -70,7 +70,8 @@ def main():
                 bnc = int(r.get("bnc") or 0)
             except ValueError:
                 bnc = 0
-            rank = frq if frq > 0 else (bnc + 500000 if bnc > 0 else 9999999)
+            cands = [x for x in (frq, bnc) if x > 0]
+            rank = min(cands) if cands else 9999999
             rows.append((rank, w, p, z))
 
     rows.sort(key=lambda x: (0 if x[2] else 1, x[0]))
@@ -91,6 +92,8 @@ def main():
             continue
         if base in out and rank_by_word.get(base, 9999999) <= FORMS_LIMIT:
             form_out[frm] = base
+    for frm in ("am", "is", "are", "was", "were", "been", "being"):
+        form_out.setdefault(frm, "be")
     FORMS_OUT.write_text(json.dumps(form_out, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
     print(f"[dict] {len(out)} words, {OUT.stat().st_size / 1024:.0f} KB; {len(form_out)} forms, {FORMS_OUT.stat().st_size / 1024:.0f} KB")
 

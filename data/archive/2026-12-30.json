@@ -1,169 +1,168 @@
 {
   "date": "2026-12-30",
   "title": "The 2026 Stratechery Year in Review",
-  "title_zh": "2026年Stratechery年度回顾",
-  "summary_zh": "本文是Stratechery创始人的2026年度回顾，梳理了Stratechery的发展阶段，介绍了2026年的新动向、过往回顾链接及年度内容数据。",
+  "title_zh": "《2026年Stratechery年度回顾》",
+  "summary_zh": "本文是科技媒体Stratechery的2026年度回顾，作者将自身创作历程划分为多个阶段，今年开启聚焦AI变革的新阶段，业务模式拓展并获Stripe赞助，同时列出过往回顾链接及当年内容产出数据",
   "source": "Stratechery",
   "url": "https://stratechery.com/2026/the-2026-stratechery-year-in-review/",
   "word_count": 220,
   "sentences": [
     {
       "en": "I think of my life, and Stratechery, in terms of seasons.",
-      "zh": "我用季节来形容我的人生和Stratechery的发展历程。",
+      "zh": "我将自己的人生和Stratechery的发展都以阶段来划分。",
       "words": [],
       "phrases": [
         {
-          "en": "think of",
-          "zh": "把…看作",
-          "usage": ""
-        },
-        {
-          "en": "in terms of",
-          "zh": "依据，从…角度",
-          "usage": ""
+          "en": "think of...in terms of",
+          "zh": "从…角度考虑，把…看作",
+          "usage": "用于表达以某种方式认知事物"
         }
       ]
     },
     {
       "en": "The first few years were about making a name and starting a business; the next season was chronicling a specific period of tech — the Aggregators — and the third, defined by the establishment of Stratechery Interviews, was an acknowledgment of my changing place in the tech ecosystem.",
-      "zh": "最初几年是打响名气和创办业务；下一个阶段是记录科技领域的特定时期——聚合器时代——而第三个阶段，以Stratechery访谈栏目的创立为标志，是对我在科技生态系统中角色变化的认可。",
+      "zh": "最初几年是打响名气、创办业务；下一个阶段是记录特定的科技时期——聚合平台时代；第三个阶段则以Stratechery访谈栏目的创立为标志，是对我在科技生态中角色转变的认可。",
       "words": [
         {
           "word": "ecosystem",
-          "phonetic": "/ˈiːkoʊsɪstəm/",
+          "phonetic": "/ˈiːkəʊsɪstəm/",
           "pos": "n.",
-          "context_zh": "科技生态系统（Stratechery所处的领域环境）",
+          "context_zh": "生态系统（指科技相关的关联体系）",
           "base_zh": "生态系统",
           "phrase": "tech ecosystem 科技生态系统",
-          "usage": "指相互关联的事物组成的系统集合",
+          "usage": "商业科技领域常用术语",
           "sentence_index": 1
         },
         {
-          "word": "acknowledge",
-          "phonetic": "/əkˈnɒlɪdʒ/",
+          "word": "chronicling",
+          "phonetic": "/ˈkrɒnɪklɪŋ/",
           "pos": "v.",
-          "context_zh": "认可（作者对自身角色变化的接受）",
-          "base_zh": "承认，认可",
-          "phrase": "acknowledge a change 认可变化",
-          "usage": "指正式承认或接受某件事",
+          "context_zh": "记录（指记录科技时期的发展）",
+          "base_zh": "记录",
+          "phrase": "chronicling history 记录历史",
+          "usage": "用于详细记录事件或历程",
           "sentence_index": 1
         },
         {
-          "word": "chronicle",
-          "phonetic": "/ˈkrɒnɪkl/",
-          "pos": "v.",
-          "context_zh": "记录（科技领域的特定时期）",
-          "base_zh": "记录，编年史",
-          "phrase": "chronicle events 记录事件",
-          "usage": "指按时间顺序记录事件或发展",
-          "sentence_index": 1
-        },
-        {
-          "word": "startup",
-          "phonetic": "/ˈstɑːtʌp/",
+          "word": "establishment",
+          "phonetic": "/ɪˈstæblɪʃmənt/",
           "pos": "n.",
-          "context_zh": "创办的初创企业（作者最初的业务）",
-          "base_zh": "初创企业",
-          "phrase": "tech startup 科技初创企业",
-          "usage": "指新成立的、通常聚焦科技领域的公司",
+          "context_zh": "创立（指Stratechery访谈栏目的成立）",
+          "base_zh": "创立",
+          "phrase": "establishment of a company 公司创立",
+          "usage": "用于描述机构或项目的成立",
+          "sentence_index": 1
+        },
+        {
+          "word": "acknowledgment",
+          "phonetic": "/əkˈnɒlɪdʒmənt/",
+          "pos": "n.",
+          "context_zh": "认可（指对自身角色转变的认可）",
+          "base_zh": "认可",
+          "phrase": "public acknowledgment 公开认可",
+          "usage": "用于描述对某事的承认或认可",
           "sentence_index": 1
         }
       ],
       "phrases": [
         {
           "en": "making a name",
-          "zh": "成名，打响名气",
-          "usage": ""
+          "zh": "打响名气",
+          "usage": "用于描述建立个人或品牌知名度"
         },
         {
-          "en": "tech ecosystem",
-          "zh": "科技生态系统",
-          "usage": ""
+          "en": "starting a business",
+          "zh": "创办业务",
+          "usage": "用于描述开启新的商业项目"
         }
       ]
     },
     {
       "en": "This year marks a new season.",
-      "zh": "今年标志着一个新阶段的开启。",
+      "zh": "今年开启了一个新阶段。",
       "words": [],
-      "phrases": [
-        {
-          "en": "marks a new season",
-          "zh": "标志着新阶段",
-          "usage": ""
-        }
-      ]
+      "phrases": []
     },
     {
       "en": "Tech is undergoing the most transformative change of my life, thanks to AI, and Stratechery — particularly Sharp Tech — is going big, starting with in-person video episodes .",
-      "zh": "得益于AI，科技正经历我人生中最具变革性的变化，而Stratechery——尤其是Sharp Tech板块——正扩大规模，从线下视频节目开始。",
+      "zh": "得益于AI，科技正经历我人生中最具变革性的变化，而Stratechery——尤其是Sharp Tech板块——正大力拓展，从线下视频节目开始。",
       "words": [
         {
           "word": "transformative",
           "phonetic": "/trænsˈfɔːmətɪv/",
           "pos": "adj.",
-          "context_zh": "变革性的（指科技带来的变化）",
+          "context_zh": "变革性的（形容科技领域的重大变化）",
           "base_zh": "变革性的",
           "phrase": "transformative change 变革性变化",
-          "usage": "用于描述带来重大、根本性改变的事物",
+          "usage": "用于描述带来根本性改变的事物",
           "sentence_index": 3
         },
         {
           "word": "in-person",
           "phonetic": "/ˌɪnˈpɜːrsn/",
           "pos": "adj.",
-          "context_zh": "线下的（指面对面的视频节目）",
+          "context_zh": "线下的（指面对面的视频节目形式）",
           "base_zh": "线下的",
           "phrase": "in-person event 线下活动",
-          "usage": "指面对面进行的、非线上的活动",
+          "usage": "用于描述面对面的活动形式",
           "sentence_index": 3
         }
       ],
       "phrases": [
         {
-          "en": "thanks to",
-          "zh": "多亏，由于",
-          "usage": ""
+          "en": "undergoing transformative change",
+          "zh": "经历变革性变化",
+          "usage": "用于描述正在发生的重大改变"
         },
         {
           "en": "going big",
-          "zh": "扩大规模，大力发展",
-          "usage": ""
+          "zh": "大力拓展",
+          "usage": "用于描述规模或影响力的快速扩张"
         }
       ]
     },
     {
       "en": "This is enabled by an expansion of the Stratechery business model to include sponsorship from Stripe ; I am incredibly energized by this new season, and very excited about everything we have planned for 2027.",
-      "zh": "这得益于Stratechery商业模式的扩展，纳入了Stripe的赞助；我对这个新阶段充满活力，也对我们为2027年规划的一切感到非常兴奋。",
+      "zh": "这得益于Stratechery商业模式的拓展，纳入了Stripe的赞助；我对这个新阶段倍感振奋，也对2027年的所有规划充满期待。",
       "words": [
         {
           "word": "sponsorship",
           "phonetic": "/ˈspɒnsəʃɪp/",
           "pos": "n.",
-          "context_zh": "Stripe提供的赞助（Stratechery商业模式的一部分）",
+          "context_zh": "赞助（指Stripe对Stratechery的资金支持）",
           "base_zh": "赞助",
-          "phrase": "corporate sponsorship 企业赞助",
-          "usage": "指为活动、项目提供资金支持的行为",
+          "phrase": "brand sponsorship 品牌赞助",
+          "usage": "用于描述商业合作中的资金支持",
           "sentence_index": 4
         },
         {
           "word": "energized",
           "phonetic": "/ˈenədʒaɪzd/",
           "pos": "adj.",
-          "context_zh": "充满活力的（作者对新阶段的感受）",
+          "context_zh": "充满活力的（指作者对新阶段的积极情绪）",
           "base_zh": "充满活力的",
-          "phrase": "feel energized 感到充满活力",
-          "usage": "用于描述精力充沛、充满干劲的状态",
+          "phrase": "feel energized 感到振奋",
+          "usage": "用于描述积极的情绪状态",
           "sentence_index": 4
         },
         {
           "word": "expansion",
           "phonetic": "/ɪkˈspænʃn/",
           "pos": "n.",
-          "context_zh": "Stratechery商业模式的扩展（纳入赞助）",
-          "base_zh": "扩展",
-          "phrase": "business expansion 业务扩展",
-          "usage": "指规模、范围或业务的扩大",
+          "context_zh": "拓展（指Stratechery商业模式的扩展）",
+          "base_zh": "拓展",
+          "phrase": "business expansion 业务拓展",
+          "usage": "商业领域常用术语",
+          "sentence_index": 4
+        },
+        {
+          "word": "planned",
+          "phonetic": "/plænd/",
+          "pos": "adj.",
+          "context_zh": "计划中的（指2027年的规划）",
+          "base_zh": "计划中的",
+          "phrase": "planned project 计划中的项目",
+          "usage": "用于描述预先安排的事务",
           "sentence_index": 4
         }
       ],
@@ -171,76 +170,96 @@
         {
           "en": "business model",
           "zh": "商业模式",
-          "usage": ""
+          "usage": "商业领域常用术语，指企业运作的盈利方式"
         },
         {
           "en": "sponsorship from",
           "zh": "来自…的赞助",
-          "usage": ""
+          "usage": "用于描述品牌或企业的资金支持合作"
         }
       ]
     },
     {
       "en": "Here are the previous 13 Years in Review: 2025 | 2024 | 2023 | 2022 | 2021 | 2020 | 2019 | 2018 | 2017 | 2016 | 2015 | 2014 | 2013 This year Stratechery published 32 free Articles , 101 subscriber Updates , and 39 Interviews .",
-      "zh": "以下是过去13年的年度回顾：2025 | 2024 | 2023 | 2022 | 2021 | 2020 | 2019 | 2018 | 2017 | 2016 | 2015 | 2014 | 2013 今年Stratechery发布了32篇免费文章、101篇订阅者更新内容和39篇访谈。",
+      "zh": "以下是过去13年的年度回顾：2025 | 2024 | 2023 | 2022 | 2021 | 2020 | 2019 | 2018 | 2017 | 2016 | 2015 | 2014 | 2013。今年Stratechery发布了32篇免费文章、101篇订阅者专属更新和39篇访谈。",
       "words": [
         {
           "word": "subscriber",
-          "phonetic": "/səbˈskraɪbər/",
+          "phonetic": "/səbˈskraɪbə(r)/",
           "pos": "n.",
-          "context_zh": "Stratechery的订阅者（付费获取内容的用户）",
+          "context_zh": "订阅者（指Stratechery的付费订阅用户）",
           "base_zh": "订阅者",
           "phrase": "paid subscriber 付费订阅者",
-          "usage": "指定期支付费用以获取专属内容的用户",
+          "usage": "内容平台常用术语",
           "sentence_index": 5
+        }
+      ],
+      "phrases": []
+    },
+    {
+      "en": "Below is a summary of most of the Articles, Interviews, and a selection of my favorite Updates of the year.",
+      "zh": "以下是今年大部分文章、访谈以及我精选的部分更新内容的摘要。",
+      "words": [
+        {
+          "word": "selection",
+          "phonetic": "/sɪˈlekʃn/",
+          "pos": "n.",
+          "context_zh": "精选（指作者挑选的部分更新内容）",
+          "base_zh": "精选",
+          "phrase": "selection of works 作品精选",
+          "usage": "用于描述从整体中挑选的优质内容",
+          "sentence_index": 6
         }
       ],
       "phrases": [
         {
-          "en": "subscriber updates",
-          "zh": "订阅者更新内容",
-          "usage": ""
+          "en": "a selection of",
+          "zh": "精选的一部分",
+          "usage": "用于描述从整体中挑选出的部分内容"
+        },
+        {
+          "en": "summary of",
+          "zh": "…的摘要",
+          "usage": "用于描述内容的概括性总结"
         }
       ]
     },
     {
-      "en": "Below is a summary of most of the Articles, Interviews, and a selection of my favorite Updates of the year.",
-      "zh": "以下是大部分文章、访谈以及我今年最喜欢的部分更新内容的摘要。",
-      "words": [],
-      "phrases": []
-    },
-    {
       "en": "The Five Most-Viewed Articles The five most-viewed Articles on Stratechery according to page views: Who's Afraid of Chinese Models? — Everyone is worried about Chinese models, but the frontier labs will be fine; we need to enable open U.S. alternatives.",
-      "zh": "五大浏览量最高的文章 根据页面浏览量，Stratechery上浏览量最高的五篇文章：《谁害怕中国模型？》——所有人都担心中国模型，但前沿实验室没问题；我们需要推动美国的开放替代方案。",
+      "zh": "五大浏览量最高的文章：根据页面浏览量，Stratechery上浏览量最高的五篇文章是：《谁在担忧中国模型？》——所有人都在担忧中国的模型，但前沿实验室不会有事；我们需要推动美国的开放替代方案。",
       "words": [
         {
           "word": "frontier",
-          "phonetic": "/frʌnˈtɪər/",
+          "phonetic": "/ˈfrʌntɪə(r)/",
           "pos": "adj.",
-          "context_zh": "前沿的（指AI领域的顶尖实验室）",
+          "context_zh": "前沿的（形容科技研究的前沿机构）",
           "base_zh": "前沿的",
-          "phrase": "frontier technology 前沿技术",
-          "usage": "描述处于行业发展最前端的事物",
+          "phrase": "frontier tech 前沿科技",
+          "usage": "用于描述处于科技最前沿的领域",
+          "sentence_index": 7
+        },
+        {
+          "word": "model",
+          "phonetic": "/ˈmɒdl/",
+          "pos": "n.",
+          "context_zh": "模型（指AI大模型）",
+          "base_zh": "模型",
+          "phrase": "AI model AI模型",
+          "usage": "AI领域常用术语",
           "sentence_index": 7
         },
         {
           "word": "page views",
           "phonetic": "/peɪdʒ vjuːz/",
-          "pos": "n. pl.",
-          "context_zh": "文章的页面浏览量（衡量文章热度的数据）",
+          "pos": "n.",
+          "context_zh": "页面浏览量（指文章的访问数据）",
           "base_zh": "页面浏览量",
-          "phrase": "high page views 高浏览量",
-          "usage": "指网页被访问的次数，用于衡量内容热度",
+          "phrase": "monthly page views 月页面浏览量",
+          "usage": "内容平台的核心运营数据",
           "sentence_index": 7
         }
       ],
-      "phrases": [
-        {
-          "en": "frontier labs",
-          "zh": "前沿实验室",
-          "usage": ""
-        }
-      ]
+      "phrases": []
     }
   ],
   "vocab": [
@@ -248,120 +267,150 @@
       "word": "transformative",
       "phonetic": "/trænsˈfɔːmətɪv/",
       "pos": "adj.",
-      "context_zh": "变革性的（指科技带来的变化）",
+      "context_zh": "变革性的（形容科技领域的重大变化）",
       "base_zh": "变革性的",
       "phrase": "transformative change 变革性变化",
-      "usage": "用于描述带来重大、根本性改变的事物",
+      "usage": "用于描述带来根本性改变的事物",
       "sentence_index": 3
     },
     {
       "word": "ecosystem",
-      "phonetic": "/ˈiːkoʊsɪstəm/",
+      "phonetic": "/ˈiːkəʊsɪstəm/",
       "pos": "n.",
-      "context_zh": "科技生态系统（Stratechery所处的领域环境）",
+      "context_zh": "生态系统（指科技相关的关联体系）",
       "base_zh": "生态系统",
       "phrase": "tech ecosystem 科技生态系统",
-      "usage": "指相互关联的事物组成的系统集合",
+      "usage": "商业科技领域常用术语",
       "sentence_index": 1
     },
     {
       "word": "sponsorship",
       "phonetic": "/ˈspɒnsəʃɪp/",
       "pos": "n.",
-      "context_zh": "Stripe提供的赞助（Stratechery商业模式的一部分）",
+      "context_zh": "赞助（指Stripe对Stratechery的资金支持）",
       "base_zh": "赞助",
-      "phrase": "corporate sponsorship 企业赞助",
-      "usage": "指为活动、项目提供资金支持的行为",
+      "phrase": "brand sponsorship 品牌赞助",
+      "usage": "用于描述商业合作中的资金支持",
       "sentence_index": 4
     },
     {
       "word": "subscriber",
-      "phonetic": "/səbˈskraɪbər/",
+      "phonetic": "/səbˈskraɪbə(r)/",
       "pos": "n.",
-      "context_zh": "Stratechery的订阅者（付费获取内容的用户）",
+      "context_zh": "订阅者（指Stratechery的付费订阅用户）",
       "base_zh": "订阅者",
       "phrase": "paid subscriber 付费订阅者",
-      "usage": "指定期支付费用以获取专属内容的用户",
+      "usage": "内容平台常用术语",
       "sentence_index": 5
     },
     {
       "word": "frontier",
-      "phonetic": "/frʌnˈtɪər/",
+      "phonetic": "/ˈfrʌntɪə(r)/",
       "pos": "adj.",
-      "context_zh": "前沿的（指AI领域的顶尖实验室）",
+      "context_zh": "前沿的（形容科技研究的前沿机构）",
       "base_zh": "前沿的",
-      "phrase": "frontier technology 前沿技术",
-      "usage": "描述处于行业发展最前端的事物",
+      "phrase": "frontier tech 前沿科技",
+      "usage": "用于描述处于科技最前沿的领域",
       "sentence_index": 7
+    },
+    {
+      "word": "chronicling",
+      "phonetic": "/ˈkrɒnɪklɪŋ/",
+      "pos": "v.",
+      "context_zh": "记录（指记录科技时期的发展）",
+      "base_zh": "记录",
+      "phrase": "chronicling history 记录历史",
+      "usage": "用于详细记录事件或历程",
+      "sentence_index": 1
+    },
+    {
+      "word": "establishment",
+      "phonetic": "/ɪˈstæblɪʃmənt/",
+      "pos": "n.",
+      "context_zh": "创立（指Stratechery访谈栏目的成立）",
+      "base_zh": "创立",
+      "phrase": "establishment of a company 公司创立",
+      "usage": "用于描述机构或项目的成立",
+      "sentence_index": 1
     },
     {
       "word": "energized",
       "phonetic": "/ˈenədʒaɪzd/",
       "pos": "adj.",
-      "context_zh": "充满活力的（作者对新阶段的感受）",
+      "context_zh": "充满活力的（指作者对新阶段的积极情绪）",
       "base_zh": "充满活力的",
-      "phrase": "feel energized 感到充满活力",
-      "usage": "用于描述精力充沛、充满干劲的状态",
-      "sentence_index": 4
-    },
-    {
-      "word": "expansion",
-      "phonetic": "/ɪkˈspænʃn/",
-      "pos": "n.",
-      "context_zh": "Stratechery商业模式的扩展（纳入赞助）",
-      "base_zh": "扩展",
-      "phrase": "business expansion 业务扩展",
-      "usage": "指规模、范围或业务的扩大",
+      "phrase": "feel energized 感到振奋",
+      "usage": "用于描述积极的情绪状态",
       "sentence_index": 4
     },
     {
       "word": "in-person",
       "phonetic": "/ˌɪnˈpɜːrsn/",
       "pos": "adj.",
-      "context_zh": "线下的（指面对面的视频节目）",
+      "context_zh": "线下的（指面对面的视频节目形式）",
       "base_zh": "线下的",
       "phrase": "in-person event 线下活动",
-      "usage": "指面对面进行的、非线上的活动",
+      "usage": "用于描述面对面的活动形式",
       "sentence_index": 3
+    },
+    {
+      "word": "model",
+      "phonetic": "/ˈmɒdl/",
+      "pos": "n.",
+      "context_zh": "模型（指AI大模型）",
+      "base_zh": "模型",
+      "phrase": "AI model AI模型",
+      "usage": "AI领域常用术语",
+      "sentence_index": 7
     },
     {
       "word": "page views",
       "phonetic": "/peɪdʒ vjuːz/",
-      "pos": "n. pl.",
-      "context_zh": "文章的页面浏览量（衡量文章热度的数据）",
+      "pos": "n.",
+      "context_zh": "页面浏览量（指文章的访问数据）",
       "base_zh": "页面浏览量",
-      "phrase": "high page views 高浏览量",
-      "usage": "指网页被访问的次数，用于衡量内容热度",
+      "phrase": "monthly page views 月页面浏览量",
+      "usage": "内容平台的核心运营数据",
       "sentence_index": 7
     },
     {
-      "word": "acknowledge",
-      "phonetic": "/əkˈnɒlɪdʒ/",
-      "pos": "v.",
-      "context_zh": "认可（作者对自身角色变化的接受）",
-      "base_zh": "承认，认可",
-      "phrase": "acknowledge a change 认可变化",
-      "usage": "指正式承认或接受某件事",
-      "sentence_index": 1
-    },
-    {
-      "word": "chronicle",
-      "phonetic": "/ˈkrɒnɪkl/",
-      "pos": "v.",
-      "context_zh": "记录（科技领域的特定时期）",
-      "base_zh": "记录，编年史",
-      "phrase": "chronicle events 记录事件",
-      "usage": "指按时间顺序记录事件或发展",
-      "sentence_index": 1
-    },
-    {
-      "word": "startup",
-      "phonetic": "/ˈstɑːtʌp/",
+      "word": "expansion",
+      "phonetic": "/ɪkˈspænʃn/",
       "pos": "n.",
-      "context_zh": "创办的初创企业（作者最初的业务）",
-      "base_zh": "初创企业",
-      "phrase": "tech startup 科技初创企业",
-      "usage": "指新成立的、通常聚焦科技领域的公司",
+      "context_zh": "拓展（指Stratechery商业模式的扩展）",
+      "base_zh": "拓展",
+      "phrase": "business expansion 业务拓展",
+      "usage": "商业领域常用术语",
+      "sentence_index": 4
+    },
+    {
+      "word": "planned",
+      "phonetic": "/plænd/",
+      "pos": "adj.",
+      "context_zh": "计划中的（指2027年的规划）",
+      "base_zh": "计划中的",
+      "phrase": "planned project 计划中的项目",
+      "usage": "用于描述预先安排的事务",
+      "sentence_index": 4
+    },
+    {
+      "word": "selection",
+      "phonetic": "/sɪˈlekʃn/",
+      "pos": "n.",
+      "context_zh": "精选（指作者挑选的部分更新内容）",
+      "base_zh": "精选",
+      "phrase": "selection of works 作品精选",
+      "usage": "用于描述从整体中挑选的优质内容",
+      "sentence_index": 6
+    },
+    {
+      "word": "acknowledgment",
+      "phonetic": "/əkˈnɒlɪdʒmənt/",
+      "pos": "n.",
+      "context_zh": "认可（指对自身角色转变的认可）",
+      "base_zh": "认可",
+      "phrase": "public acknowledgment 公开认可",
+      "usage": "用于描述对某事的承认或认可",
       "sentence_index": 1
     }
   ],
@@ -369,12 +418,12 @@
     {
       "sentence_index": 0,
       "en": "I think of my life, and Stratechery, in terms of seasons.",
-      "zh": "我用季节来形容我的人生和Stratechery的发展历程。"
+      "zh": "我将自己的人生和Stratechery的发展都以阶段来划分。"
     },
     {
       "sentence_index": 1,
       "en": "the next season was chronicling a specific period of tech",
-      "zh": "下一个阶段是记录科技领域的特定时期。"
+      "zh": "下一个阶段是记录特定的科技时期。"
     },
     {
       "sentence_index": 3,
@@ -384,7 +433,29 @@
     {
       "sentence_index": 7,
       "en": "Everyone is worried about Chinese models,",
-      "zh": "所有人都担心中国模型。"
+      "zh": "所有人都在担忧中国的模型。"
+    }
+  ],
+  "glossary": [
+    {
+      "word": "stratechery",
+      "phonetic": "",
+      "zh": "策略谋划；战略诡计"
+    },
+    {
+      "word": "aggregators",
+      "phonetic": "",
+      "zh": "聚合器；聚合程序"
+    },
+    {
+      "word": "most-viewed",
+      "phonetic": "",
+      "zh": "浏览量最高的"
+    },
+    {
+      "word": "who's",
+      "phonetic": "",
+      "zh": "who is/has的缩写；谁是/谁有"
     }
   ]
 }
